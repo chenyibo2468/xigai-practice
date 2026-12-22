@@ -1,0 +1,8 @@
+# Keep raw source documents, build scripts, and standalone bundle out of the public web repository.
+*.pdf
+*.md
+question_bank.json
+习概刷题_手机单文件版.html
+scripts/
+.DS_Store
+Thumbs.db

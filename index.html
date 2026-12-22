@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F6F4EF">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="习概刷题">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23B83227'/%3E%3Cpath d='M6 6H26L24 26H17M8 11L13 15M6 23L19 16' fill='none' stroke='%23FDFCFA' stroke-width='2'/%3E%3C/svg%3E">
+  <title>习概期末刷题台</title>
+  <link rel="stylesheet" href="./styles/tokens.css">
+  <link rel="stylesheet" href="./styles/app.css">
+</head>
+<body>
+  <header id="header"></header>
+  <div id="storage" role="alert" hidden></div>
+  <main id="main"></main>
+  <nav id="dock" aria-label="答题操作" hidden></nav>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <div id="toast" role="status"></div>
+  <input id="upload" type="file" accept="application/json,.json" hidden>
+  <noscript>请启用浏览器的 JavaScript 功能后刷新页面。</noscript>
+  <script src="./data/question_bank.js"></script>
+  <script src="./js/store.js"></script>
+  <script src="./js/practice.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
