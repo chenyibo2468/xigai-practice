@@ -1,0 +1,2215 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#F6F4EF" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<title>习概思考题 · 手机速背本</title>
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #F6F4EF;
+    --bar-bg: rgba(246, 244, 239, .96);
+    --card: #FDFCFA;
+    --dock-bg: rgba(253, 252, 250, .97);
+    --raised: #EFECE4;
+    --line: rgba(28, 27, 25, .09);
+    --line-strong: rgba(28, 27, 25, .16);
+    --ink: #1C1B19;
+    --sub: #5E5A53;
+    --muted: #8E8980;
+    --accent: #B83227;
+    --accent-soft: rgba(184, 50, 39, .09);
+    --accent-border: rgba(184, 50, 39, .26);
+    --ok: #1E7A56;
+    --ok-soft: rgba(30, 122, 86, .10);
+    --ok-border: rgba(30, 122, 86, .30);
+    --mask-bg: #2B2926;
+    --shadow: 0 3px 14px rgba(70, 49, 20, .06);
+    --shadow-float: 0 8px 24px rgba(28, 27, 25, .14);
+    --serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STZhongsong", "SimSun", Georgia, serif;
+    --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    --fs-body: 15.5px;
+    --fs-q: 18px;
+    --lh-body: 1.72;
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #121210;
+    --bar-bg: rgba(18, 18, 16, .96);
+    --card: #1B1A17;
+    --dock-bg: rgba(27, 26, 23, .97);
+    --raised: #24231F;
+    --line: rgba(237, 234, 226, .10);
+    --line-strong: rgba(237, 234, 226, .18);
+    --ink: #EDEAE2;
+    --sub: #A59F94;
+    --muted: #706B63;
+    --accent: #DF5B4E;
+    --accent-soft: rgba(223, 91, 78, .15);
+    --accent-border: rgba(223, 91, 78, .34);
+    --ok: #48B888;
+    --ok-soft: rgba(72, 184, 136, .14);
+    --ok-border: rgba(72, 184, 136, .34);
+    --mask-bg: #36332D;
+    --shadow: 0 3px 14px rgba(0, 0, 0, .28);
+    --shadow-float: 0 10px 28px rgba(0, 0, 0, .48);
+  }
+
+  :root[data-font="lg"] {
+    --fs-body: 17.5px;
+    --fs-q: 20px;
+    --lh-body: 1.78;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100%;
+  }
+
+  button {
+    touch-action: manipulation;
+    font-family: var(--sans);
+  }
+
+  .app {
+    max-width: 680px;
+    margin: 0 auto;
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* 仅当脚本未运行（例如微信内置文件只读预览）时显示温和引导 */
+  .static-notice {
+    margin: 10px 14px 0;
+    padding: 10px 13px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .static-notice strong { color: var(--accent); }
+  html.js-ready .static-notice { display: none; }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--bar-bg);
+    border-bottom: 1px solid var(--line);
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 10px;
+  }
+
+  .topbar-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: .02em;
+    white-space: nowrap;
+  }
+
+  .progress-meta {
+    font-size: 12.5px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .progress-meta strong { color: var(--ok); font-weight: 600; }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--sub);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 0;
+    transition: transform .2s var(--ease-spring), border-color .2s, color .2s, background .2s;
+  }
+  .icon-btn:active { transform: scale(0.92); }
+  .icon-btn.active {
+    border-color: var(--accent-border);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .progress-track {
+    margin-top: 8px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--line);
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--ok);
+    border-radius: 2px;
+    transition: width .35s var(--ease-smooth);
+  }
+
+  .search-wrap {
+    display: none;
+    margin-top: 10px;
+  }
+  .search-wrap.open { display: block; }
+
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--card);
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    padding: 0 12px;
+    height: 40px;
+  }
+  .search-box input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--ink);
+    font-size: 14.5px;
+    font-family: var(--sans);
+  }
+  .search-box input::placeholder { color: var(--muted); }
+  .search-clear {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 18px;
+    padding: 4px;
+    cursor: pointer;
+    display: none;
+  }
+  .search-clear.show { display: inline-flex; }
+
+  .chapters-bar {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    padding: 12px 16px 6px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .chapters-bar::-webkit-scrollbar { display: none; }
+
+  .chap-pill {
+    flex-shrink: 0;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--sub);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    line-height: 1.25;
+    cursor: pointer;
+    transition: transform .18s var(--ease-spring), background .2s, color .2s, border-color .2s;
+  }
+  .chap-pill:active { transform: scale(0.95); }
+  .chap-pill.active {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+    font-weight: 500;
+  }
+  .chap-pill.star-filter.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .hint-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 18px 8px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .hint-toggle {
+    border: none;
+    background: transparent;
+    color: var(--sub);
+    font-size: 12.5px;
+    padding: 2px 0;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .list-container {
+    padding: 4px 14px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px 16px 14px;
+    box-shadow: var(--shadow);
+  }
+  .q-card.mastered { border-color: var(--ok-border); }
+
+  .q-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .q-meta {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+
+  .q-chap-tag {
+    color: var(--sub);
+    background: var(--raised);
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-weight: 500;
+  }
+
+  .q-title {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: var(--fs-q);
+    font-weight: 700;
+    line-height: 1.42;
+    color: var(--ink);
+  }
+
+  .q-tools {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .mini-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+  }
+  .mini-btn:active { transform: scale(0.88); }
+  .mini-btn.starred { color: var(--accent); background: var(--accent-soft); }
+  .mini-btn.done { color: var(--ok); background: var(--ok-soft); }
+
+  .mnemonic {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    background: var(--accent-soft);
+    border-left: 2.5px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    padding: 7px 11px;
+    margin: 0 0 12px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .mnemonic-label {
+    flex-shrink: 0;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: .04em;
+  }
+  .mnemonic.hidden-text .mnemonic-val {
+    filter: blur(5px);
+    -webkit-filter: blur(5px);
+    user-select: none;
+    cursor: pointer;
+  }
+  .mnemonic.hidden-text.revealed .mnemonic-val {
+    filter: none;
+    -webkit-filter: none;
+  }
+
+  .points {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .point-subhead {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--sub);
+    margin: 6px 0 0;
+    padding-left: 2px;
+  }
+  .point-item {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: var(--fs-body);
+    color: var(--ink);
+  }
+  .point-num {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    width: 18px;
+  }
+  .point-text { flex: 1; min-width: 0; }
+
+  .kw {
+    color: var(--accent);
+    font-weight: 600;
+    padding: 0 2px;
+    border-radius: 4px;
+  }
+
+  body.mask-mode .kw:not(.revealed) {
+    display: inline;
+    background: var(--mask-bg);
+    color: transparent;
+    border-radius: 5px;
+    padding: 1px 5px;
+    margin: 0 1px;
+    cursor: pointer;
+    user-select: none;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  body.mask-mode .kw.revealed {
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: 1px 4px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  .card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 13px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .foot-btn {
+    border: none;
+    background: transparent;
+    color: var(--sub);
+    font-size: 12.5px;
+    padding: 5px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .foot-btn:active { background: var(--raised); }
+  .foot-btn.is-ok { color: var(--ok); font-weight: 600; }
+
+  .focus-container {
+    display: none;
+    padding: 8px 14px 20px;
+  }
+  body.focus-mode .list-container { display: none; }
+  body.focus-mode .focus-container { display: block; }
+
+  .focus-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 20px 18px 18px;
+    box-shadow: var(--shadow);
+    min-height: 52vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    touch-action: pan-y;
+    transition: transform .22s var(--ease-smooth), opacity .2s;
+  }
+  .focus-card.slide-left { transform: translateX(-14px); opacity: .45; }
+  .focus-card.slide-right { transform: translateX(14px); opacity: .45; }
+
+  .focus-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .nav-btn {
+    flex: 1;
+    height: 44px;
+    border-radius: 13px;
+    border: 1px solid var(--line-strong);
+    background: var(--card);
+    color: var(--ink);
+    font-size: 14.5px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .nav-btn:active { transform: scale(0.97); }
+  .nav-btn:disabled { opacity: .38; cursor: default; }
+  .nav-btn.primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  .focus-counter {
+    font-size: 13px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    min-width: 54px;
+    text-align: center;
+  }
+
+  .dock-wrap {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    z-index: 40;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+    padding: 0 14px;
+  }
+  .dock {
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--dock-bg);
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    padding: 5px;
+    box-shadow: var(--shadow-float);
+  }
+  .dock-btn {
+    border: none;
+    background: transparent;
+    color: var(--sub);
+    font-size: 13.5px;
+    font-weight: 500;
+    height: 38px;
+    padding: 0 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .dock-btn:active { transform: scale(0.94); }
+  .dock-btn.active { background: var(--ink); color: var(--paper); }
+  .dock-btn.mask-active { background: var(--accent); color: #fff; }
+
+  .empty-state {
+    text-align: center;
+    padding: 56px 24px;
+    color: var(--muted);
+  }
+  .empty-state p { margin: 0 0 14px; font-size: 14.5px; }
+  .empty-btn {
+    border: 1px solid var(--line-strong);
+    background: var(--card);
+    color: var(--ink);
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    cursor: pointer;
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    top: calc(68px + env(safe-area-inset-top, 0px));
+    transform: translate(-50%, -10px);
+    background: var(--ink);
+    color: var(--paper);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 60;
+    transition: opacity .2s, transform .24s var(--ease-spring);
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="brand">
+        <h1>习概思考题 · 速背本</h1>
+        <span class="progress-meta" id="progressText">已背 <strong>0</strong>/37</span>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="icon-btn" id="btnSearch" aria-label="搜索题目" title="搜索题目">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="btnFont" aria-label="切换字号" title="切换字号">A+</button>
+        <button type="button" class="icon-btn" id="btnTheme" aria-label="切换深浅主题" title="切换深浅主题">
+          <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="search-wrap" id="searchWrap">
+      <div class="search-box">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="color:var(--muted);flex-shrink:0"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="searchInput" type="search" placeholder="搜关键词，如：两个结合、新发展理念、一带一路…" autocomplete="off" />
+        <button type="button" class="search-clear" id="searchClear" aria-label="清空搜索">×</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="static-notice">
+    <strong>提示：</strong>当前软件（如微信文件预览）禁用了页面交互，但你仍可直接上下滑动背诵全 37 题。若需<strong>挖空默背 / 单卡切题 / 进度保存</strong>，请点右上角「用其他应用打开」选择手机浏览器（Safari / 夸克 / Chrome）。
+  </div>
+
+  <nav class="chapters-bar" id="chaptersBar" aria-label="章节筛选"><button type="button" class="chap-pill active" data-chap="ALL">全部</button><button type="button" class="chap-pill star-filter" data-chap="STAR">★ 重点 (0)</button><button type="button" class="chap-pill" data-chap="导论">导论</button><button type="button" class="chap-pill" data-chap="一二章">一·二章</button><button type="button" class="chap-pill" data-chap="三四章">三·四章</button><button type="button" class="chap-pill" data-chap="五九十七">五·九·十七</button><button type="button" class="chap-pill" data-chap="第六章">第六章</button><button type="button" class="chap-pill" data-chap="第七章">第七章</button><button type="button" class="chap-pill" data-chap="第八章">第八章</button><button type="button" class="chap-pill" data-chap="十十一章">十·十一章</button><button type="button" class="chap-pill" data-chap="第十二章">十二章</button><button type="button" class="chap-pill" data-chap="十三至十五">十三至十五</button><button type="button" class="chap-pill" data-chap="第十六章">十六章</button></nav>
+
+  <div class="hint-strip">
+    <span id="countHint">共 37 题 · 朱红为踩分关键词</span>
+    <button type="button" class="hint-toggle" id="btnMnemonicToggle">隐藏口诀</button>
+  </div>
+
+  <main class="list-container" id="listContainer">
+
+<article class="q-card" data-id="1" data-idx="0">
+  <div class="q-head">
+    <div>
+      <div class="q-meta"><span class="q-chap-tag">导论</span><span>第 1 题</span></div>
+      <h2 class="q-title">习近平新时代中国特色社会主义思想创立的时代背景是什么？</h2>
+    </div>
+    <div class="q-tools">
+      <button type="button" class="mini-btn" data-action="star" data-id="1" aria-label="标为重点"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+      <button type="button" class="mini-btn" data-action="done" data-id="1" aria-label="标记已背"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+  </div>
+  <div class="mnemonic" data-action="toggle-mnemonic"><span class="mnemonic-label">口诀</span><span class="mnemonic-val">世界大变局 · 复兴关键期 · 进入新时代</span></div>
+  <ul class="points"><li class="point-item"><span class="point-num">1.</span><span class="point-text">当今世界正经历<span class="kw" tabindex="0">百年未有之大变局</span>。</span></li><li class="point-item"><span class="point-num">2.</span><span class="point-text"><span class="kw" tabindex="0">中华民族伟大复兴</span>正处于<span class="kw" tabindex="0">关键时期</span>。</span></li><li class="point-item"><span class="point-num">3.</span><span class="point-text"><span class="kw" tabindex="0">中国特色社会主义进入新时代</span>，<span class="kw" tabindex="0">科学社会主义</span>在21世纪展现出强大生命力。</span></li></ul>
+  <div class="card-foot">
+    <button type="button" class="foot-btn" data-action="reveal-card"><span>进入单卡背本题</span></button>
+    <button type="button" class="foot-btn" data-action="done" data-id="1">标为已背</button>
+  </div>
+</article>
+
+<article class="q-card" data-id="2" data-idx="1">
+  <div class="q-head">
+    <div>
+      <div class="q-meta"><span class="q-chap-tag">导论</span><span>第 2 题</span></div>
+      <h2 class="q-title">如何正确理解“两个结合”是习近平新时代中国特色社会主义思想创立的必由之路？</h2>
+    </div>
+    <div class="q-tools">
+      <button type="button" class="mini-btn" data-action="star" data-id="2" aria-label="标为重点"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+      <button type="button" class="mini-btn" data-action="done" data-id="2" aria-label="标记已背"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+  </div>
+  <div class="mnemonic" data-action="toggle-mnemonic"><span class="mnemonic-label">口诀</span><span class="mnemonic-val">最大法宝 + 理论贡献 + 实际（矢射的）+ 文化（夯双基）</span></div>
+  <ul class="points"><li class="point-item"><span class="point-num">1.</span><span class="point-text"><span class="kw" tabindex="0">最大法宝</span>：马基原理同<span class="kw" tabindex="0">中国具体实际</span>、同<span class="kw" tabindex="0">中华优秀传统文化</span>相结合的重大成果，是党探索中特道路得出的规律性认识。</span></li><li class="point-item"><span class="point-num">2.</span><span class="point-text"><span class="kw" tabindex="0">理论贡献</span>：对坚持和发展马克思主义作出的<span class="kw" tabindex="0">重大理论贡献</span>。</span></li><li class="point-item"><span class="point-num">3.</span><span class="point-text"><span class="kw" tabindex="0">同具体实际结合</span>：用马克思主义之<span class="kw" tabindex="0">“矢”</span>，去射新时代中国之<span class="kw" tabindex="0">“的”</span>。</span></li><li class="point-item"><span class="point-num">4.</span><span class="point-text"><span class="kw" tabindex="0">同优秀传统文化结合</span>：不断夯实马克思主义中国化时代化的<span class="kw" tabindex="0">历史基础</span>和<span class="kw" tabindex="0">群众基础</span>。</span></li></ul>
+  <div class="card-foot">
+    <button type="button" class="foot-btn" data-action="reveal-card"><span>进入单卡背本题</span></button>
+    <button type="button" class="foot-btn" data-action="done" data-id="2">标为已背</button>
+  </div>
+</article>
+
+<article class="q-card" data-id="3" data-idx="2">
+  <div class="q-head">
+    <div>
+      <div class="q-meta"><span class="q-chap-tag">导论</span><span>第 3 题</span></div>
+      <h2 class="q-title">习近平新时代中国特色社会主义思想创立的历史地位是什么？</h2>
+    </div>
+    <div class="q-tools">
+      <button type="button" class="mini-btn" data-action="star" data-id="3" aria-label="标为重点"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+      <button type="button" class="mini-btn" data-action="done" data-id="3" aria-label="标记已背"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+  </div>
+  <div class="mnemonic" data-action="toggle-mnemonic"><span class="mnemonic-label">口诀</span><span class="mnemonic-val">新飞跃 · 新境界 · 魂脉根脉主体性 · 指南与根本遵循</span></div>
+  <ul class="points"><li class="point-item"><span class="point-num">1.</span><span class="point-text"><span class="kw" tabindex="0">新的飞跃</span>：是<span class="kw" tabindex="0">当代中国马克思主义</span>、<span class="kw" tabindex="0">21世纪马克思主义</span>、<span class="kw" tabindex="0">中华文化和中国精神的时代精华</span>，实现了马克思主义中国化时代化<span class="kw" tabindex="0">新的飞跃</span>。</span></li><li class="point-item"><span class="point-num">2.</span><span class="point-text"><span class="kw" tabindex="0">开辟新境界</span>：继承发展马列毛邓三科，是马克思主义在当代中国发展的最新理论成果，开辟了中国化时代化<span class="kw" tabindex="0">新境界</span>。</span></li><li class="point-item"><span class="point-num">3.</span><span class="point-text"><span class="kw" tabindex="0">文化主体性</span>：使马克思主义<span class="kw" tabindex="0">魂脉</span>和中华优秀传统文化<span class="kw" tabindex="0">根脉</span>内在贯通、相互成就，是中华民族<span class="kw" tabindex="0">文化主体性</span>最有力的体现。</span></li><li class="point-item"><span class="point-num">4.</span><span class="point-text"><span class="kw" tabindex="0">行动指南</span>：是全党全国各族人民实现民族复兴的<span class="kw" tabindex="0">行动指南</span>，是新时代党和国家事业发展的<span class="kw" tabindex="0">根本遵循</span>。</span></li></ul>
+  <div class="card-foot">
+    <button type="button" class="foot-btn" data-action="reveal-card"><span>进入单卡背本题</span></button>
+    <button type="button" class="foot-btn" data-action="done" data-id="3">标为已背</button>
+  </div>
+</article>
+
+<article class="q-card" data-id="4" data-idx="3">
+  <div class="q-head">
+    <div>
+      <div class="q-meta"><span class="q-chap-tag">第一章</span><span>第 4 题</span></div>
+      <h2 class="q-title">为什么说中国特色社会主义是历史和人民的选择？</h2>
+    </div>
+    <div class="q-tools">
+      <button type="button" class="mini-btn" data-action="star" data-id="4" aria-label="标为重点"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+      <button type="button" class="mini-btn" data-action="done" data-id="4" aria-label="标记已背"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+  </div>
+  <div class="mnemonic" data-action="toggle-mnemonic"><span class="mnemonic-label">口诀</span><span class="mnemonic-val">深厚基础 → 建党革命 → 改开成就 → 开创新时代 → 六维时间线</span></div>
+  <ul class="points"><li class="point-item"><span class="point-num">1.</span><span class="point-text"><span class="kw" tabindex="0">深厚基础</span>：具有深厚<span class="kw" tabindex="0">历史渊源</span>和广泛<span class="kw" tabindex="0">现实基础</span>，是实现民族复兴的正确道路。</span></li><li class="point-item"><span class="point-num">2.</span><span class="point-text"><span class="kw" tabindex="0">建党与革命</span>：中国共产党<span class="kw" tabindex="0">应运而生</span>，毛泽东提出经<span class="kw" tabindex="0">新民主主义革命走向社会主义</span>，为中国革命指明方向。</span></li><li class="point-item"><span class="point-num">3.</span><span class="point-text"><span class="kw" tabindex="0">改开伟大成就</span>：经济总量跃居<span class="kw" tabindex="0">世界第二</span>，人民生活从温饱不足迈向<span class="kw" tabindex="0">全面小康</span>，中国<span class="kw" tabindex="0">大踏步赶上了时代</span>。</span></li><li class="point-item"><span class="point-num">4.</span><span class="point-text"><span class="kw" tabindex="0">开创新时代</span>：习近平准确把握历史新方位，统揽<span class="kw" tabindex="0">四个伟大</span>，推进总体与战略布局，开创<span class="kw" tabindex="0">中国特色社会主义新时代</span>。</span></li><li class="point-item"><span class="point-num">5.</span><span class="point-text"><span class="kw" tabindex="0">六维历史结论</span>：在改开<span class="kw" tabindex="0">40多年</span>、新中国<span class="kw" tabindex="0">70多年</span>、建党<span class="kw" tabindex="0">100多年</span>、近代<span class="kw" tabindex="0">180多年</span>、世界社会主义<span class="kw" tabindex="0">500多年</span>、中华文明<span class="kw" tabindex="0">5000多年</span>历程中得来，是<span class="kw" tabindex="0">历史的结论、人民的选择</span>。</span></li></ul>
+  <div class="card-foot">
+    <button type="button" class="foot-btn" data-action="reveal-card"><span>进入单卡背本题</span></button>
+    <button type="button" class="foot-btn" data-action="done" data-id="4">标为已背</button>
+  </div>
+</article>
+
+<article class="q-card" data-id="5" data-idx="4">
+  <div class="q-head">
+    <div>
+      <div class="q-meta"><span class="q-chap-tag">第一章</span><span>第 5 题</span></div>
+      <h2 class="q-title">为什么要坚定中国特色社会主义道路自信、理论自信、制度自信、文化自信？</h2>
+    </div>
+    <div class="q-tools">
+      <button type="button" class="mini-btn" data-action="star" data-id="5" aria-label="标为重点"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+      <button type="button" class="mini-btn" data-action="done" data-id="5" aria-label="标记已背"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+  </div>
+  <div class="mnemonic" data-action="toggle-mnemonic"><span class="mnemonic-label">口诀</span><span class="mnemonic-val">路（路径科学）· 理（思想正确）· 制（体系完善不变色）· 文（血脉凝聚力）</span></div>
+  <ul class="points"><li class="point-item"><span class="point-num">1.</span><span class="point-text"><span class="kw" tabindex="0">道路自信</span>→ 确保<span class="kw" tabindex="0">实现路径科学</span>：既有<span class="kw" tabindex="0">理论科学性</span>（马基原理+中国实际），又有<span class="kw" tabindex="0">实践成效性</span>（生产力、综合国力、人民生活快速提升）。</span></li><li class="point-item"><span class="point-num">2.</span><span class="point-text"><span class="kw" tabindex="0">理论自信</span>→ 确保<span class="kw" tabindex="0">指导思想正确</span>：科学理论<span class="kw" tabindex="0">来源于伟大实践</span>，又<span class="kw" tabindex="0">反过来指导实践</span>。</span></li><li class="point-item"><span class="point-num">3.</span><span class="point-text"><span class="kw" tabindex="0">制度自信</span>→ 确保<span class="kw" tabindex="0">制度体系完善</span>：制度问题更具<span class="kw" tabindex="0">根本性、全局性、稳定性、长期性</span>，关系党和国家<span class="kw" tabindex="0">是否改变颜色</span>。</span></li><li class="point-item"><span class="point-num">4.</span><span class="point-text"><span class="kw" tabindex="0">文化自信</span>→ 确保<span class="kw" tabindex="0">精神文明进步</span>：文化是<span class="kw" tabindex="0">民族血脉</span>和<span class="kw" tabindex="0">精神家园</span>，能激发全民族团结奋进的<span class="kw" tabindex="0">强大凝聚力</span>。</span></li></ul>
+  <div class="card-foot">
+    <button type="button" class="foot-btn" data-action="reveal-card"><span>进入单卡背本题</span></button>
+    <button type="button" class="foot-btn" data-action="done" data-id="5">标为已背</button>
+  </div>
+</article>
+
+<article class="q-card" data-id="6" data-idx="5">
+  <div class="q-head">
+    <div>
+      <div class="q-meta"><span class="q-chap-tag">第二章</span><span>第 6 题</span></div>
+      <h2 class="q-title">如何理解中国式现代化的中国特色和本质要求？</h2>
+    </div>
+    <div class="q-tools">
+      <button type="button" class="mini-btn" data-action="star" data-id="6" aria-label="标为重点"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+      <button type="button" class="mini-btn" data-action="done" data-id="6" aria-label="标记已背"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+  </div>
+  <div class="mnemonic" data-action="toggle-mnemonic"><span class="mnemonic-label">口诀</span><span class="mnemonic-val">党领导的社现 · 共同特征+本国国情 · 首记“人口规模巨大”等五特色</span></div>
+  <ul class="points"><li class="point-item"><span class="point-num">1.</span><span class="point-text"><span class="kw" tabindex="0">根本定性</span>：中国式现代化是<span class="kw" tabindex="0">中国共产党领导</span>的<span class="kw" tabindex="0">社会主义现代化</span>。</span></li><li class="point-item"><span class="point-num">2.</span><span class="point-text"><span class="kw" tabindex="0">共性与个性</span>：既有各国现代化的<span class="kw" tabindex="0">共同特征</span>，更有基于自己国情的<span class="kw" tabindex="0">中国特色</span>。</span></li><li class="point-item"><span class="point-num">3.</span><span class="point-text"><span class="kw" tabindex="0">核心任务</span>：全面建设社会主义现代化国家、以中国式现代化全面推进<span class="kw" tabindex="0">中华民族伟大复兴</span>，必须切实把握好中国特色和本质要求。</span></li><li class="point-item"><span class="point-num">4.</span><span class="point-text"><span class="kw" tabindex="0">鲜明特征</span>：中国式现代化是<span class="kw" tabindex="0">人口规模巨大</span>的现代化（含共同富裕、两文明协调、人与自然和谐共生、和平发展道路）。</span></li></ul>
+  <div class="card-foot">
+    <button type="button" class="foot-btn" data-action="reveal-card"><span>进入单卡背本题</span></button>
+    <button type="button" class="foot-btn" data-action="done" data-id="6">标为已背</button>
+  </div>
+</article>
+
+<article class="q-card" data-id="7" data-idx="6">
+  <div class="q-head">
+    <div>
+      <div class="q-meta"><span class="q-chap-tag">第二章</span><span>第 7 题</span></div>
+      <h2 class="q-title">如何理解中国式现代化的重大意义？</h2>
+    </div>
+    <div class="q-tools">
+      <button type="button" class="mini-btn" data-action="star" data-id="7" aria-label="标为重点"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+      <button type="button" class="mini-btn" data-action="done" data-id="7" aria-label="标记已背"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+  </div>
+  <div class="mnemonic" data-action="toggle-mnemonic"><span class="mnemonic-label">口诀</span><span class="mnemonic-val">全新文明形态 · 全新现代化模式 · 超越西方 · 发展中国家新选择</span></div>
+  <ul class="points"><li class="point-item"><span class="point-num">1.</span><span class="point-text"><span class="kw" tabindex="0">全新人类文明形态</span>：深深植根于中华优秀传统文化，体现<span class="kw" tabindex="0">科学社会主义先进本质</span>，借鉴吸收人类一切优秀文明成果，代表人类文明进步方向。</span></li><li class="point-item"><span class="point-num">2.</span><span class="point-text"><span class="kw" tabindex="0">全新现代化模式</span>：提供了一种<span class="kw" tabindex="0">全新的现代化模式</span>。</span></li><li class="point-item"><span class="point-num">3.</span><span class="point-text"><span class="kw" tabindex="0">重大超越</span>：是对<span class="kw" tabindex="0">西方式现代化</span>理论和实践的<span class="kw" tabindex="0">重大超越</span>。</span></li><li class="point-item"><span class="point-num">4.</span><span class="point-text"><span class="kw" tabindex="0">全新选择</span>：为<span class="kw" tabindex="0">广大发展中国家</span>提供了<span class="kw" tabindex="0">全新选择</span>。</span></li></ul>
+  <div class="card-foot">
+    <button type="button" class="foot-btn" data-action="reveal-card"><span>进入单卡背本题</span></button>
+    <button type="button" class="foot-btn" data-action="done" data-id="7">标为已背</button>
+  </div>
+</article>
+
+<article class="q-card" data-id="8" data-idx="7">
+  <div class="q-head">
+    <div>
+      <div class="q-meta"><span class="q-chap-tag">第三章</span><span>第 8 题</span></div>
+      <h2 class="q-title">如何理解中国共产党领导是中国特色社会主义制度的最大优势？</h2>
+    </div>
+    <div class="q-tools">
+      <button type="button" class="mini-btn" data-action="star" data-id="8" aria-label="标为重点"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+      <button type="button" class="mini-btn" data-action="done" data-id="8" aria-label="标记已背"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+  </div>
+  <div class="mnemonic" data-action="toggle-mnemonic"><span class="mnemonic-label">口诀</span><span class="mnemonic-val">党创建 → 根本保障 → 引领锻造 → 保证有效发挥</span></div>
+  <ul class="points"><li class="point-item"><span class="point-num">1.</span><span class="point-text">中国特色社会主义制度是<span class="kw" tabindex="0">党领导人民创建</span>的。</span></li><li class="point-item"><span class="point-num">2.</span><span class="point-text">党的领导是充分发挥中国特色社会主义制度优势的<span class="kw" tabindex="0">根本保障</span>。</span></li><li class="point-item"><span class="point-num">3.</span><span class="point-text">党以<span class="kw" tabindex="0">自身优势</span>引领和锻造了中国特色社会主义制度优势。</span></li><li class="point-item"><span class="point-num">4.</span><span class="point-text">党的自身优势保证了中国特色社会主义制度优势的<span class="kw" tabindex="0">有效发挥</span>。</span></li></ul>
+  <div class="card-foot">
+    <button type="button" class="foot-btn" data-action="reveal-card"><span>进入单卡背本题</span></button>
+    <button type="button" class="foot-btn" data-action="done" data-id="8">标为已背</button>
+  </div>
+</article>
+
+<article class="q-card" data-id="9" data-idx="8">
+  <div class="q-head">
+    <div>
+      <div class="q-meta"><span class="q-chap-tag">第三章</span><span>第 9 题</span></div>
+      <h2 class="q-title">如何理解加强党的全面领导为新时代党和国家事业发展提供了坚强保证？</h2>
+    </div>
+    <div class="q-tools">
+      <button type="button" class="mini-btn" data-action="star" data-id="9" aria-label="标为重点"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+      <button type="button" class="mini-btn" data-action="done" data-id="9" aria-label="标记已背"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+  </div>
+  <div class="mnemonic" data-action="toggle-mnemonic"><span class="mnemonic-label">口诀</span><span class="mnemonic-val">坚强核心 · 理论总揽 · 四力主心骨 · 最高权威全覆盖</span></div>
+  <ul class="points"><li class="point-item"><span class="point-num">1.</span><span class="point-text"><span class="kw" tabindex="0">坚强领导核心</span>：在历史奋斗中形成，是<span class="kw" tabindex="0">人民当家作主</span>的可靠保障，关乎中特性质方向命运，是<span class="kw" tabindex="0">民族复兴的根本保证</span>。</span></li><li class="point-item"><span class="point-num">2.</span><span class="point-text"><span class="kw" tabindex="0">理论与统筹优势</span>：以马克思主义为指南提供<span class="kw" tabindex="0">强大理论优势</span>；集中全党全国力量，发挥<span class="kw" tabindex="0">总揽全局、协调各方</span>作用。</span></li><li class="point-item"><span class="point-num">3.</span><span class="point-text"><span class="kw" tabindex="0">“四力”与主心骨</span>：显著增强<span class="kw" tabindex="0">政治领导力、思想引领力、群众组织力、社会号召力</span>，使党成为风雨来袭时最可靠的<span class="kw" tabindex="0">主心骨</span>。</span></li><li class="point-item"><span class="point-num">4.</span><span class="point-text"><span class="kw" tabindex="0">全面系统整体</span>：党是<span class="kw" tabindex="0">最高政治领导力量</span>，坚持<span class="kw" tabindex="0">党对一切工作的领导</span>，维护<span class="kw" tabindex="0">党中央权威和集中统一领导</span>，落实到国家治理各领域各方面各环节。</span></li></ul>
+  <div class="card-foot">
+    <button type="button" class="foot-btn" data-action="reveal-card"><span>进入单卡背本题</span></button>
+    <button type="button" class="foot-btn" data-action="done" data-id="9">标为已背</button>
+  </div>
+</article>
+
+<article class="q-card" data-id="10" data-idx="9">
+  <div class="q-head">
+    <div>
+      <div class="q-meta"><span class="q-chap-tag">第四章</span><span>第 10 题</span></div>
+      <h2 class="q-title">如何理解“江山就是人民，人民就是江山”的深刻内涵？</h2>
+    </div>
+    <div class="q-tools">
+      <button type="button" class="mini-btn" data-action="star" data-id="10" aria-label="标为重点"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+      <button type="button" class="mini-btn" data-action="done" data-id="10" aria-label="标记已背"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+  </div>
+  <div class="mnemonic" data-action="toggle-mnemonic"><span class="mnemonic-label">口诀</span><span class="mnemonic-val">一切为了人民（试金石/根本立场）+ 一切依靠人民（力量之源/胜利之本）</span></div>
+  <ul class="points"><li class="point-item"><span class="point-num">1.</span><span class="point-text"><span class="kw" tabindex="0">一切为了人民</span>的庄严承诺：<span class="kw" tabindex="0">为什么人的问题</span>是检验政党政权性质的<span class="kw" tabindex="0">试金石</span>；<span class="kw" tabindex="0">人民立场</span>是党的根本政治立场；最高利益和核心价值是<span class="kw" tabindex="0">全心全意为人民服务、为人民谋幸福</span>。</span></li><li class="point-item"><span class="point-num">2.</span><span class="point-text"><span class="kw" tabindex="0">一切依靠人民</span>的铿锵宣示：党是在同人民群众的密切联系中成长发展壮大的，人民是党的<span class="kw" tabindex="0">力量之源</span>和<span class="kw" tabindex="0">胜利之本</span>。</span></li></ul>
+  <div class="card-foot">
+    <button type="button" class="foot-btn" data-action="reveal-card"><span>进入单卡背本题</span></button>
+    <button type="button" class="foot-btn" data-action="done" data-id="10">标为已背</button>
+  </div>
+</article>
+
+<article class="q-card" data-id="11" data-idx="10">
+  <div class="q-head">
+    <div>
+      <div class="q-meta"><span class="q-chap-tag">第五/九/十七章</span><span>第 11 题</span></div>
+      <h2 class="q-title">新发展阶段要继续全面深化改革开放的原因与意义？</h2>
+    </div>
+    <div class="q-tools">
+      <button type="button" class="mini-btn" data-action="star" data-id="11" aria-label="标为重点"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+      <button type="button" class="mini-btn" data-action="done" data-id="11" aria-label="标记已背"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+  </div>
+  <div class="mnemonic" data-action="toggle-mnemonic"><span class="mnemonic-label">口诀</span><span class="mnemonic-val">因：动力+矛盾+经验+必然 ｜ 意：法宝+必由之路(四面貌)+必然+别无他途</span></div>
+  <ul class="points"><li class="point-subhead">【原因】</li><li class="point-item"><span class="point-num">1.</span><span class="point-text">全面深化改革开放是新时代坚持和发展中国特色社会主义的<span class="kw" tabindex="0">根本动力</span>。</span></li><li class="point-item"><span class="point-num">2.</span><span class="point-text">改革开放永无止境是<span class="kw" tabindex="0">社会基本矛盾运动规律</span>的深刻反映。</span></li><li class="point-item"><span class="point-num">3.</span><span class="point-text">改革开放永无止境是总结<span class="kw" tabindex="0">世界社会主义实践经验</span>得出的重要结论。</span></li><li class="point-item"><span class="point-num">4.</span><span class="point-text">改革开放永无止境是推进<span class="kw" tabindex="0">党和人民事业发展</span>的必然要求。</span></li><li class="point-subhead">【意义】</li><li class="point-item"><span class="point-num">1.</span><span class="point-text">是党和人民<span class="kw" tabindex="0">大踏步赶上时代</span>的<span class="kw" tabindex="0">重要法宝</span>，是实现两个百年目标与民族复兴的强大动力。</span></li><li class="point-item"><span class="point-num">2.</span><span class="point-text">是坚持和发展中特的<span class="kw" tabindex="0">必由之路</span>，极大改变了中国、中华民族、中国人民、中国共产党<span class="kw" tabindex="0">四个面貌</span>。</span></li><li class="point-item"><span class="point-num">3.</span><span class="point-text">是完成<span class="kw" tabindex="0">新时代目标任务</span>的必然要求。</span></li><li class="point-item"><span class="point-num">4.</span><span class="point-text">中国要前进就要全面深化改革开放，<span class="kw" tabindex="0">别无他途</span>。</span></li></ul>
+  <div class="card-foot">
+    <button type="button" class="foot-btn" data-action="reveal-card"><span>进入单卡背本题</span></button>
+    <button type="button" class="foot-btn" data-action="done" data-id="11">标为已背</button>
+  </div>
+</article>
+
+<article class="q-card" data-id="12" data-idx="11">
+  <div class="q-head">
+    <div>
+      <div class="q-meta"><span class="q-chap-tag">第五/九/十七章</span><span>第 12 题</span></div>
+      <h2 class="q-title">如何正确认识建设社会主义法治国家必须坚持党的领导？</h2>
+    </div>
+    <div class="q-tools">
+      <button type="button" class="mini-btn" data-action="star" data-id="12" aria-label="标为重点"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+      <button type="button" class="mini-btn" data-action="done" data-id="12" aria-label="标记已背"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+  </div>
+  <div class="mnemonic" data-action="toggle-mnemonic"><span class="mnemonic-label">口诀</span><span class="mnemonic-val">最本质保证 · 法治之魂（三统一）· 三善于（主张/人选/政权）</span></div>
+  <ul class="points"><li class="point-item"><span class="point-num">1.</span><span class="point-text"><span class="kw" tabindex="0">最根本保证</span>：党的领导是中国特色社会主义<span class="kw" tabindex="0">最本质的特征</span>，是社会主义法治<span class="kw" tabindex="0">最根本的保证</span>。</span></li><li class="point-item"><span class="point-num">2.</span><span class="point-text"><span class="kw" tabindex="0">法治之魂（三个统一）</span>：是与西方资本主义法治<span class="kw" tabindex="0">最大的区别</span>；把<span class="kw" tabindex="0">依法治国、依法执政、依法行政</span>统一起来，把党总揽全局同各国家机关<span class="kw" tabindex="0">依法依章程履职</span>统一起来，把党领导立法执法同<span class="kw" tabindex="0">坚持在宪法法律范围内活动</span>统一起来。</span></li><li class="point-item"><span class="point-num">3.</span><span class="point-text"><span class="kw" tabindex="0">三个善于</span>：善于使<span class="kw" tabindex="0">党的主张</span>经法定程序成为<span class="kw" tabindex="0">国家意志</span>；善于使<span class="kw" tabindex="0">党组织推荐人选</span>成为政权机关领导；善于通过<span class="kw" tabindex="0">国家政权机关</span>实施党对国家和社会的领导，维护党和国家权威与团结统一。</span></li></ul>
+  <div class="card-foot">
+    <button type="button" class="foot-btn" data-action="reveal-card"><span>进入单卡背本题</span></button>
+    <button type="button" class="foot-btn" data-action="done" data-id="12">标为已背</button>
+  </div>
+</article>
+
+<article class="q-card" data-id="13" data-idx="12">
+  <div class="q-head">
+    <div>
+      <div class="q-meta"><span class="q-chap-tag">第五/九/十七章</span><span>第 13 题</span></div>
+      <h2 class="q-title">如何理解以伟大自我革命引领伟大社会革命？</h2>
+    </div>
+    <div class="q-tools">
+      <button type="button" class="mini-btn" data-action="star" data-id="13" aria-label="标为重点"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+      <button type="button" class="mini-btn" data-action="done" data-id="13" aria-label="标记已背"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+  </div>
+  <div class="mnemonic" data-action="toggle-mnemonic"><span class="mnemonic-label">口诀</span><span class="mnemonic-val">基础先导 · 根本目的 · 实践统一 · 机制（四个自我+四种能力）</span></div>
+  <ul class="points"><li class="point-item"><span class="point-num">1.</span><span class="point-text">党的自我革命是伟大社会革命的<span class="kw" tabindex="0">基础和先导</span>。</span></li><li class="point-item"><span class="point-num">2.</span><span class="point-text">伟大社会革命是党的自我革命的<span class="kw" tabindex="0">根本目的</span>。</span></li><li class="point-item"><span class="point-num">3.</span><span class="point-text">党的自我革命和伟大社会革命统一于<span class="kw" tabindex="0">新时代中国特色社会主义伟大实践</span>中。</span></li><li class="point-item"><span class="point-num">4.</span><span class="point-text"><span class="kw" tabindex="0">引领机制</span>：<span class="kw" tabindex="0">四个自我</span>（自我净化、完善、革新、提高）是主要途径；<span class="kw" tabindex="0">四种能力</span>为自我革命引领社会革命提供可能性和保障。</span></li></ul>
+  <div class="card-foot">
+    <button type="button" class="foot-btn" data-action="reveal-card"><span>进入单卡背本题</span></button>
+    <button type="button" class="foot-btn" data-action="done" data-id="13">标为已背</button>
+  </div>
+</article>
+
+<article class="q-card" data-id="14" data-idx="13">
+  <div class="q-head">
+    <div>
+      <div class="q-meta"><span class="q-chap-tag">第六章</span><span>第 14 题</span></div>
+      <h2 class="q-title">为什么说我国经济发展进入了新阶段？</h2>
+    </div>
+    <div class="q-tools">
+      <button type="button" class="mini-btn" data-action="star" data-id="14" aria-label="标为重点"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+      <button type="button" class="mini-btn" data-action="done" data-id="14" aria-label="标记已背"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+  </div>
+  <div class="mnemonic" data-action="toggle-mnemonic"><span class="mnemonic-label">口诀</span><span class="mnemonic-val">三期叠加新常态 · 速方结动四转向 · 迈向第二个百年</span></div>
+  <ul class="points"><li class="point-item"><span class="point-num">1.</span><span class="point-text"><span class="kw" tabindex="0">“三期叠加”新常态</span>：增长速度<span class="kw" tabindex="0">换挡期</span>、结构调整<span class="kw" tabindex="0">阵痛期</span>、前期刺激政策<span class="kw" tabindex="0">消化期</span>三期叠加，进入新常态。</span></li><li class="point-item"><span class="point-num">2.</span><span class="point-text"><span class="kw" tabindex="0">转向高质量发展</span>：速度（高速→<span class="kw" tabindex="0">中高速</span>）、方式（规模速度→<span class="kw" tabindex="0">质量效率</span>）、结构（增量扩能→<span class="kw" tabindex="0">调存量、优增量</span>）、动力（要素投入→<span class="kw" tabindex="0">创新驱动</span>），由高速增长转向<span class="kw" tabindex="0">高质量发展</span>。</span></li><li class="point-item"><span class="point-num">3.</span><span class="point-text"><span class="kw" tabindex="0">历史新方位</span>：处于社会主义初级阶段重要阶段，迎来<span class="kw" tabindex="0">站起来、富起来到强起来</span>的历史性跨越，向<span class="kw" tabindex="0">第二个百年奋斗目标</span>进军。</span></li></ul>
+  <div class="card-foot">
+    <button type="button" class="foot-btn" data-action="reveal-card"><span>进入单卡背本题</span></button>
+    <button type="button" class="foot-btn" data-action="done" data-id="14">标为已背</button>
+  </div>
+</article>
+
+<article class="q-card" data-id="15" data-idx="14">
+  <div class="q-head">
+    <div>
+      <div class="q-meta"><span class="q-chap-tag">第六章</span><span>第 15 题</span></div>
+      <h2 class="q-title">如何贯彻新发展理念？</h2>
+    </div>
+    <div class="q-tools">
+      <button type="button" class="mini-btn" data-action="star" data-id="15" aria-label="标为重点"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+      <button type="button" class="mini-btn" data-action="done" data-id="15" aria-label="标记已背"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+  </div>
+  <div class="mnemonic" data-action="toggle-mnemonic"><span class="mnemonic-label">口诀</span><span class="mnemonic-val">创(动力) · 协(不平衡) · 绿(人与自然) · 开(内外联动) · 共(公平正义)</span></div>
+  <ul class="points"><li class="point-item"><span class="point-num">1.</span><span class="point-text"><span class="kw" tabindex="0">总定位</span>：<span class="kw" tabindex="0">创新、协调、绿色、开放、共享</span>是管全局、管根本、管长远的导向，具有战略性、纲领性、引领性。</span></li><li class="point-item"><span class="point-num">2.</span><span class="point-text"><span class="kw" tabindex="0">创新发展</span>→ 解决<span class="kw" tabindex="0">发展动力</span>问题：补齐科技短板（经济大个头的<span class="kw" tabindex="0">阿喀琉斯之踵</span>）。</span></li><li class="point-item"><span class="point-num">3.</span><span class="point-text"><span class="kw" tabindex="0">协调发展</span>→ 解决<span class="kw" tabindex="0">发展不平衡</span>问题：统筹区域、城乡、经济社会、两文明、经济国防，避免<span class="kw" tabindex="0">木桶效应</span>。</span></li><li class="point-item"><span class="point-num">4.</span><span class="point-text"><span class="kw" tabindex="0">绿色发展</span>→ 解决<span class="kw" tabindex="0">人与自然和谐</span>问题：应对资源约束趋紧、环境污染严重、生态系统退化。</span></li><li class="point-item"><span class="point-num">5.</span><span class="point-text"><span class="kw" tabindex="0">开放发展</span>→ 解决<span class="kw" tabindex="0">发展内外联动</span>问题：用好<span class="kw" tabindex="0">国际国内两个市场、两种资源</span>，增强国际话语权与规则本领。</span></li><li class="point-item"><span class="point-num">6.</span><span class="point-text"><span class="kw" tabindex="0">共享发展</span>→ 解决<span class="kw" tabindex="0">社会公平正义</span>问题：做大并分好<span class="kw" tabindex="0">“蛋糕”</span>，缩小收入差距与公共服务差距。</span></li></ul>
+  <div class="card-foot">
+    <button type="button" class="foot-btn" data-action="reveal-card"><span>进入单卡背本题</span></button>
+    <button type="button" class="foot-btn" data-action="done" data-id="15">标为已背</button>
+  </div>
+</article>
+
+<article class="q-card" data-id="16" data-idx="15">
+  <div class="q-head">
+    <div>
+      <div class="q-meta"><span class="q-chap-tag">第六章</span><span>第 16 题</span></div>
+      <h2 class="q-title">如何构建新发展格局？</h2>
+    </div>
+    <div class="q-tools">
+      <button type="button" class="mini-btn" data-action="star" data-id="16" aria-label="标为重点"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+      <button type="button" class="mini-btn" data-action="done" data-id="16" aria-label="标记已背"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+  </div>
+  <div class="mnemonic" data-action="toggle-mnemonic"><span class="mnemonic-label">口诀</span><span class="mnemonic-val">关键通循环 · 本质靠自强 · 基点扩内需 · 高水平开放</span></div>
+  <ul class="points"><li class="point-item"><span class="point-num">1.</span><span class="point-text"><span class="kw" tabindex="0">关键</span>在于<span class="kw" tabindex="0">经济循环的畅通无阻</span>。</span></li><li class="point-item"><span class="point-num">2.</span><span class="point-text"><span class="kw" tabindex="0">最本质特征</span>是实现<span class="kw" tabindex="0">高水平的自立自强</span>。</span></li><li class="point-item"><span class="point-num">3.</span><span class="point-text">要把<span class="kw" tabindex="0">战略基点</span>放在<span class="kw" tabindex="0">扩大内需</span>上。</span></li><li class="point-item"><span class="point-num">4.</span><span class="point-text">是实行<span class="kw" tabindex="0">高水平对外开放</span>的需要。</span></li></ul>
+  <div class="card-foot">
+    <button type="button" class="foot-btn" data-action="reveal-card"><span>进入单卡背本题</span></button>
+    <button type="button" class="foot-btn" data-action="done" data-id="16">标为已背</button>
+  </div>
+</article>
+
+<article class="q-card" data-id="17" data-idx="16">
+  <div class="q-head">
+    <div>
+      <div class="q-meta"><span class="q-chap-tag">第六章</span><span>第 17 题</span></div>
+      <h2 class="q-title">为什么必须要推进高质量发展？</h2>
+    </div>
+    <div class="q-tools">
+      <button type="button" class="mini-btn" data-action="star" data-id="17" aria-label="标为重点"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+      <button type="button" class="mini-btn" data-action="done" data-id="17" aria-label="标记已背"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+  </div>
+  <div class="mnemonic" data-action="toggle-mnemonic"><span class="mnemonic-label">口诀</span><span class="mnemonic-val">经济持续健康 · 适应主要矛盾 · 遵循螺旋质变规律</span></div>
+  <ul class="points"><li class="point-item"><span class="point-num">1.</span><span class="point-text">是保持经济<span class="kw" tabindex="0">持续健康发展</span>的必然要求：形成优质高效多样化供给体系，在更高水平实现<span class="kw" tabindex="0">供求均衡</span>。</span></li><li class="point-item"><span class="point-num">2.</span><span class="point-text">是适应我国<span class="kw" tabindex="0">社会主要矛盾变化</span>的必然要求：破解发展不平衡不充分，满足人民个性化、多样化、不断升级的需求。</span></li><li class="point-item"><span class="point-num">3.</span><span class="point-text">是遵循<span class="kw" tabindex="0">经济发展规律</span>的必然要求：经济发展呈<span class="kw" tabindex="0">螺旋式上升</span>，量积累到一定阶段必然转向<span class="kw" tabindex="0">质的提升</span>。</span></li></ul>
+  <div class="card-foot">
+    <button type="button" class="foot-btn" data-action="reveal-card"><span>进入单卡背本题</span></button>
+    <button type="button" class="foot-btn" data-action="done" data-id="17">标为已背</button>
+  </div>
+</article>
+
+<article class="q-card" data-id="18" data-idx="17">
+  <div class="q-head">
+    <div>
+      <div class="q-meta"><span class="q-chap-tag">第六章</span><span>第 18 题</span></div>
+      <h2 class="q-title">社会主义基本经济制度包括什么？如何进一步坚持和完善？</h2>
+    </div>
+    <div class="q-tools">
+      <button type="button" class="mini-btn" data-action="star" data-id="18" aria-label="标为重点"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+      <button type="button" class="mini-btn" data-action="done" data-id="18" aria-label="标记已背"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+  </div>
+  <div class="mnemonic" data-action="toggle-mnemonic"><span class="mnemonic-label">口诀</span><span class="mnemonic-val">三制度（所有制/分配/市场）+ 两个毫不动摇 + 统一不对立</span></div>
+  <ul class="points"><li class="point-item"><span class="point-num">1.</span><span class="point-text"><span class="kw" tabindex="0">三大内容</span>：<span class="kw" tabindex="0">公有制为主体、多种所有制共同发展</span>；<span class="kw" tabindex="0">按劳分配为主体、多种分配方式并存</span>；<span class="kw" tabindex="0">社会主义市场经济体制</span>。</span></li><li class="point-item"><span class="point-num">2.</span><span class="point-text">必须<span class="kw" tabindex="0">毫不动摇巩固和发展公有制经济</span>。</span></li><li class="point-item"><span class="point-num">3.</span><span class="point-text">必须<span class="kw" tabindex="0">毫不动摇鼓励、支持和引导非公有制经济</span>。</span></li><li class="point-item"><span class="point-num">4.</span><span class="point-text">坚持公有制为主体与促进非公有制经济发展<span class="kw" tabindex="0">统一于社会主义现代化进程</span>，<span class="kw" tabindex="0">不能把两者对立起来</span>。</span></li></ul>
+  <div class="card-foot">
+    <button type="button" class="foot-btn" data-action="reveal-card"><span>进入单卡背本题</span></button>
+    <button type="button" class="foot-btn" data-action="done" data-id="18">标为已背</button>
+  </div>
+</article>
+
+<article class="q-card" data-id="19" data-idx="18">
+  <div class="q-head">
+    <div>
+      <div class="q-meta"><span class="q-chap-tag">第七章</span><span>第 19 题</span></div>
+      <h2 class="q-title">如何理解坚持教育优先发展、科技自立自强、人才引领驱动是中国式现代化的必然选择？</h2>
+    </div>
+    <div class="q-tools">
+      <button type="button" class="mini-btn" data-action="star" data-id="19" aria-label="标为重点"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+      <button type="button" class="mini-btn" data-action="done" data-id="19" aria-label="标记已背"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+  </div>
+  <div class="mnemonic" data-action="toggle-mnemonic"><span class="mnemonic-label">口诀</span><span class="mnemonic-val">基础战略支撑（本/关/基 + 三第一）+ 国际新动能 + 补差三战略</span></div>
+  <ul class="points"><li class="point-item"><span class="point-num">1.</span><span class="point-text"><span class="kw" tabindex="0">围绕战略需求</span>：紧扣现代化战略需求，遵循教育科技人才事业客观规律。</span></li><li class="point-item"><span class="point-num">2.</span><span class="point-text"><span class="kw" tabindex="0">基础性、战略性支撑</span>：教育是<span class="kw" tabindex="0">根本</span>、科技是<span class="kw" tabindex="0">关键</span>、人才是<span class="kw" tabindex="0">基础</span>；坚持<span class="kw" tabindex="0">科技第一生产力、人才第一资源、创新第一动力</span>，加快建设教育、科技、人才强国。</span></li><li class="point-item"><span class="point-num">3.</span><span class="point-text"><span class="kw" tabindex="0">国际竞争与新动能</span>：新一轮科技革命重构全球版图，我国高质量发展面临<span class="kw" tabindex="0">质量、效率、动力变革</span>，迫切需要新动能。</span></li><li class="point-item"><span class="point-num">4.</span><span class="point-text"><span class="kw" tabindex="0">补短板赢主动</span>：对标国际先进尚有差距，必须深入实施<span class="kw" tabindex="0">科教兴国、人才强国、创新驱动</span>三大战略，在国际竞争中赢得主动。</span></li></ul>
+  <div class="card-foot">
+    <button type="button" class="foot-btn" data-action="reveal-card"><span>进入单卡背本题</span></button>
+    <button type="button" class="foot-btn" data-action="done" data-id="19">标为已背</button>
+  </div>
+</article>
+
+<article class="q-card" data-id="20" data-idx="19">
+  <div class="q-head">
+    <div>
+      <div class="q-meta"><span class="q-chap-tag">第七章</span><span>第 20 题</span></div>
+      <h2 class="q-title">怎样办好人民满意的教育？</h2>
+    </div>
+    <div class="q-tools">
+      <button type="button" class="mini-btn" data-action="star" data-id="20" aria-label="标为重点"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+      <button type="button" class="mini-btn" data-action="done" data-id="20" aria-label="标记已背"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+  </div>
+  <div class="mnemonic" data-action="toggle-mnemonic"><span class="mnemonic-label">口诀</span><span class="mnemonic-val">公平 · 高质量 · 服务社会 · 改革创新 · 教师基础</span></div>
+  <ul class="points"><li class="point-item"><span class="point-num">1.</span><span class="point-text">大力推进<span class="kw" tabindex="0">教育公平</span>。</span></li><li class="point-item"><span class="point-num">2.</span><span class="point-text">加快建设<span class="kw" tabindex="0">高质量教育体系</span>。</span></li><li class="point-item"><span class="point-num">3.</span><span class="point-text">提升教育<span class="kw" tabindex="0">服务经济社会发展</span>的能力。</span></li><li class="point-item"><span class="point-num">4.</span><span class="point-text">坚持深化<span class="kw" tabindex="0">教育改革创新</span>。</span></li><li class="point-item"><span class="point-num">5.</span><span class="point-text">坚持把<span class="kw" tabindex="0">教师队伍建设</span>作为<span class="kw" tabindex="0">基础工作</span>。</span></li></ul>
+  <div class="card-foot">
+    <button type="button" class="foot-btn" data-action="reveal-card"><span>进入单卡背本题</span></button>
+    <button type="button" class="foot-btn" data-action="done" data-id="20">标为已背</button>
+  </div>
+</article>
+
+<article class="q-card" data-id="21" data-idx="20">
+  <div class="q-head">
+    <div>
+      <div class="q-meta"><span class="q-chap-tag">第七章</span><span>第 21 题</span></div>
+      <h2 class="q-title">如何理解高水平科技自立自强的重大意义？</h2>
+    </div>
+    <div class="q-tools">
+      <button type="button" class="mini-btn" data-action="star" data-id="21" aria-label="标为重点"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+      <button type="button" class="mini-btn" data-action="done" data-id="21" aria-label="标记已背"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+  </div>
+  <div class="mnemonic" data-action="toggle-mnemonic"><span class="mnemonic-label">口诀</span><span class="mnemonic-val">强盛基石 · 避险护利 · 格局高质生活 · 举国核心攻关</span></div>
+  <ul class="points"><li class="point-item"><span class="point-num">1.</span><span class="point-text">是国家强盛和民族复兴的<span class="kw" tabindex="0">战略基石</span>。</span></li><li class="point-item"><span class="point-num">2.</span><span class="point-text">是应对<span class="kw" tabindex="0">风险挑战</span>和维护<span class="kw" tabindex="0">国家利益</span>的必然选择。</span></li><li class="point-item"><span class="point-num">3.</span><span class="point-text">是构建<span class="kw" tabindex="0">新发展格局</span>、推动<span class="kw" tabindex="0">高质量发展</span>、满足<span class="kw" tabindex="0">人民美好生活需要</span>的内在要求。</span></li><li class="point-item"><span class="point-num">4.</span><span class="point-text">是国家强盛之基、安全之要；必须走中国特色自主创新道路，发挥<span class="kw" tabindex="0">新型举国体制优势</span>，加快<span class="kw" tabindex="0">关键核心技术攻关</span>。</span></li></ul>
+  <div class="card-foot">
+    <button type="button" class="foot-btn" data-action="reveal-card"><span>进入单卡背本题</span></button>
+    <button type="button" class="foot-btn" data-action="done" data-id="21">标为已背</button>
+  </div>
+</article>
+
+<article class="q-card" data-id="22" data-idx="21">
+  <div class="q-head">
+    <div>
+      <div class="q-meta"><span class="q-chap-tag">第七章</span><span>第 22 题</span></div>
+      <h2 class="q-title">如何加快建设世界人才中心和创新高地？</h2>
+    </div>
+    <div class="q-tools">
+      <button type="button" class="mini-btn" data-action="star" data-id="22" aria-label="标为重点"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+      <button type="button" class="mini-btn" data-action="done" data-id="22" aria-label="标记已背"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+  </div>
+  <div class="mnemonic" data-action="toggle-mnemonic"><span class="mnemonic-label">口诀</span><span class="mnemonic-val">聚英才 · 顶层谋划 · 战略布局 · 自主培养</span></div>
+  <ul class="points"><li class="point-item"><span class="point-num">1.</span><span class="point-text"><span class="kw" tabindex="0">聚天下英才而用之</span>。</span></li><li class="point-item"><span class="point-num">2.</span><span class="point-text">把握<span class="kw" tabindex="0">战略主动</span>，做好<span class="kw" tabindex="0">顶层设计和战略谋划</span>。</span></li><li class="point-item"><span class="point-num">3.</span><span class="point-text">需要进行<span class="kw" tabindex="0">战略布局</span>。</span></li><li class="point-item"><span class="point-num">4.</span><span class="point-text">必须走好<span class="kw" tabindex="0">人才自主培养之路</span>。</span></li></ul>
+  <div class="card-foot">
+    <button type="button" class="foot-btn" data-action="reveal-card"><span>进入单卡背本题</span></button>
+    <button type="button" class="foot-btn" data-action="done" data-id="22">标为已背</button>
+  </div>
+</article>
+
+<article class="q-card" data-id="23" data-idx="22">
+  <div class="q-head">
+    <div>
+      <div class="q-meta"><span class="q-chap-tag">第八章</span><span>第 23 题</span></div>
+      <h2 class="q-title">为什么不能搬来一座民主的“飞来峰”？</h2>
+    </div>
+    <div class="q-tools">
+      <button type="button" class="mini-btn" data-action="star" data-id="23" aria-label="标为重点"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+      <button type="button" class="mini-btn" data-action="done" data-id="23" aria-label="标记已背"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+  </div>
+  <div class="mnemonic" data-action="toggle-mnemonic"><span class="mnemonic-label">口诀</span><span class="mnemonic-val">全过程本质 · 历史具体合国情 · 经济基础新型民主 · 现代化必备</span></div>
+  <ul class="points"><li class="point-item"><span class="point-num">1.</span><span class="point-text"><span class="kw" tabindex="0">本质属性</span>：<span class="kw" tabindex="0">人民民主</span>是社会主义的生命，<span class="kw" tabindex="0">全过程人民民主</span>是社会主义民主政治的<span class="kw" tabindex="0">本质属性</span>。</span></li><li class="point-item"><span class="point-num">2.</span><span class="point-text"><span class="kw" tabindex="0">历史性与国情适配</span>：民主是全人类共同价值，但更是<span class="kw" tabindex="0">历史的、具体的</span>，植根于本国历史文化传统与实践探索，必须<span class="kw" tabindex="0">与本国国情相适应</span>。</span></li><li class="point-item"><span class="point-num">3.</span><span class="point-text"><span class="kw" tabindex="0">一贯理念</span>：民主是中国共产党和中国人民始终不渝坚持的重要理念。</span></li><li class="point-item"><span class="point-num">4.</span><span class="point-text"><span class="kw" tabindex="0">新型民主</span>：建立在<span class="kw" tabindex="0">社会主义经济基础</span>之上，体现国家性质与制度本质要求。</span></li><li class="point-item"><span class="point-num">5.</span><span class="point-text"><span class="kw" tabindex="0">现代化应有之义</span>：发展社会主义民主政治是全面建设现代化国家的内在要求和重要目标。</span></li><li class="point-item"><span class="point-num">6.</span><span class="point-text"><span class="kw" tabindex="0">实践结论</span>：没有民主就没有社会主义、现代化和民族复兴，必须坚定不移走<span class="kw" tabindex="0">符合中国国情的政治发展道路</span>。</span></li></ul>
+  <div class="card-foot">
+    <button type="button" class="foot-btn" data-action="reveal-card"><span>进入单卡背本题</span></button>
+    <button type="button" class="foot-btn" data-action="done" data-id="23">标为已背</button>
+  </div>
+</article>
+
+<article class="q-card" data-id="24" data-idx="23">
+  <div class="q-head">
+    <div>
+      <div class="q-meta"><span class="q-chap-tag">第八章</span><span>第 24 题</span></div>
+      <h2 class="q-title">如何理解坚持党的领导、人民当家作主、依法治国有机统一？</h2>
+    </div>
+    <div class="q-tools">
+      <button type="button" class="mini-btn" data-action="star" data-id="24" aria-label="标为重点"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+      <button type="button" class="mini-btn" data-action="done" data-id="24" aria-label="标记已背"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+  </div>
+  <div class="mnemonic" data-action="toggle-mnemonic"><span class="mnemonic-label">口诀</span><span class="mnemonic-val">党(根本保证) · 民(本质核心) · 法(基本方略) · 实践统一不分割</span></div>
+  <ul class="points"><li class="point-item"><span class="point-num">1.</span><span class="point-text"><span class="kw" tabindex="0">党的领导</span>：是人民当家作主和依法治国的<span class="kw" tabindex="0">根本保证</span>。</span></li><li class="point-item"><span class="point-num">2.</span><span class="point-text"><span class="kw" tabindex="0">人民当家作主</span>：是社会主义民主政治的<span class="kw" tabindex="0">本质和核心要求</span>，是政治文明建设的根本出发点和归宿。</span></li><li class="point-item"><span class="point-num">3.</span><span class="point-text"><span class="kw" tabindex="0">依法治国</span>：是党领导人民治理国家的<span class="kw" tabindex="0">基本方略</span>，与人民民主、党的领导相辅相成、相互促进。</span></li><li class="point-item"><span class="point-num">4.</span><span class="point-text"><span class="kw" tabindex="0">有机统一</span>：三者必须统一于中特民主政治伟大实践中，<span class="kw" tabindex="0">决不能分割或对立起来</span>。</span></li></ul>
+  <div class="card-foot">
+    <button type="button" class="foot-btn" data-action="reveal-card"><span>进入单卡背本题</span></button>
+    <button type="button" class="foot-btn" data-action="done" data-id="24">标为已背</button>
+  </div>
+</article>
+
+<article class="q-card" data-id="25" data-idx="24">
+  <div class="q-head">
+    <div>
+      <div class="q-meta"><span class="q-chap-tag">第八章</span><span>第 25 题</span></div>
+      <h2 class="q-title">如何健全和完善人民当家作主的制度体系？</h2>
+    </div>
+    <div class="q-tools">
+      <button type="button" class="mini-btn" data-action="star" data-id="25" aria-label="标为重点"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+      <button type="button" class="mini-btn" data-action="done" data-id="25" aria-label="标记已背"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+  </div>
+  <div class="mnemonic" data-action="toggle-mnemonic"><span class="mnemonic-label">口诀</span><span class="mnemonic-val">一根本（人大）+ 三基本（政党协商 / 民族区域 / 基层自治）</span></div>
+  <ul class="points"><li class="point-item"><span class="point-num">1.</span><span class="point-text">坚持和完善<span class="kw" tabindex="0">人民代表大会制度</span>。</span></li><li class="point-item"><span class="point-num">2.</span><span class="point-text">坚持和完善<span class="kw" tabindex="0">中国共产党领导的多党合作和政治协商制度</span>。</span></li><li class="point-item"><span class="point-num">3.</span><span class="point-text">坚持<span class="kw" tabindex="0">民族区域自治制度</span>。</span></li><li class="point-item"><span class="point-num">4.</span><span class="point-text">完善<span class="kw" tabindex="0">基层群众自治制度</span>。</span></li></ul>
+  <div class="card-foot">
+    <button type="button" class="foot-btn" data-action="reveal-card"><span>进入单卡背本题</span></button>
+    <button type="button" class="foot-btn" data-action="done" data-id="25">标为已背</button>
+  </div>
+</article>
+
+<article class="q-card" data-id="26" data-idx="25">
+  <div class="q-head">
+    <div>
+      <div class="q-meta"><span class="q-chap-tag">第十章</span><span>第 26 题</span></div>
+      <h2 class="q-title">如何解释意识形态工作是为国家立心、为民族立魂的工作？</h2>
+    </div>
+    <div class="q-tools">
+      <button type="button" class="mini-btn" data-action="star" data-id="26" aria-label="标为重点"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+      <button type="button" class="mini-btn" data-action="done" data-id="26" aria-label="标记已背"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+  </div>
+  <div class="mnemonic" data-action="toggle-mnemonic"><span class="mnemonic-label">口诀</span><span class="mnemonic-val">定命运（旗帜/道路/政治安全）+ 马指导根本制度 + 主流舆论凝聚引领</span></div>
+  <ul class="points"><li class="point-item"><span class="point-num">1.</span><span class="point-text"><span class="kw" tabindex="0">极端重要性</span>：决定一个国家、一个民族的<span class="kw" tabindex="0">生存发展、前途命运</span>；<span class="kw" tabindex="0">关乎旗帜、关乎道路、关乎国家政治安全</span>，决定文化前进方向和发展道路。</span></li><li class="point-item"><span class="point-num">2.</span><span class="point-text"><span class="kw" tabindex="0">建设要求</span>：坚持<span class="kw" tabindex="0">马克思主义在意识形态领域指导地位的根本制度</span>，加强理论建设，塑造<span class="kw" tabindex="0">主流舆论新格局</span>，建设具有强大<span class="kw" tabindex="0">凝聚力和引领力</span>的社会主义意识形态。</span></li></ul>
+  <div class="card-foot">
+    <button type="button" class="foot-btn" data-action="reveal-card"><span>进入单卡背本题</span></button>
+    <button type="button" class="foot-btn" data-action="done" data-id="26">标为已背</button>
+  </div>
+</article>
+
+<article class="q-card" data-id="27" data-idx="26">
+  <div class="q-head">
+    <div>
+      <div class="q-meta"><span class="q-chap-tag">第十章</span><span>第 27 题</span></div>
+      <h2 class="q-title">结合自身实际，谈谈如何将社会主义核心价值观内化为精神追求、外化为自觉行动？</h2>
+    </div>
+    <div class="q-tools">
+      <button type="button" class="mini-btn" data-action="star" data-id="27" aria-label="标为重点"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+      <button type="button" class="mini-btn" data-action="done" data-id="27" aria-label="标记已背"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+  </div>
+  <div class="mnemonic" data-action="toggle-mnemonic"><span class="mnemonic-label">口诀</span><span class="mnemonic-val">八字真经：勤学 · 修德 · 明辨 · 笃实</span></div>
+  <ul class="points"><li class="point-item"><span class="point-num">1.</span><span class="point-text"><span class="kw" tabindex="0">勤学</span>：下苦功夫求真学问，贵在<span class="kw" tabindex="0">勤奋、钻研、有恒</span>，把所学知识内化于心。</span></li><li class="point-item"><span class="point-num">2.</span><span class="point-text"><span class="kw" tabindex="0">修德</span>：加强道德修养与实践，立意高远又立足平实，从小事小节修好<span class="kw" tabindex="0">公德、私德</span>。</span></li><li class="point-item"><span class="point-num">3.</span><span class="point-text"><span class="kw" tabindex="0">明辨</span>：善于<span class="kw" tabindex="0">明辨是非、决断选择</span>，关键在于学会思考、善于分析、正确抉择。</span></li><li class="point-item"><span class="point-num">4.</span><span class="point-text"><span class="kw" tabindex="0">笃实</span>：扎扎实实干事、踏踏实实做人，道不可坐论、德不能空谈，于实处用力、<span class="kw" tabindex="0">知行合一</span>。</span></li></ul>
+  <div class="card-foot">
+    <button type="button" class="foot-btn" data-action="reveal-card"><span>进入单卡背本题</span></button>
+    <button type="button" class="foot-btn" data-action="done" data-id="27">标为已背</button>
+  </div>
+</article>
+
+<article class="q-card" data-id="28" data-idx="27">
+  <div class="q-head">
+    <div>
+      <div class="q-meta"><span class="q-chap-tag">第十章</span><span>第 28 题</span></div>
+      <h2 class="q-title">马克思主义基本原理同中华优秀传统文化的高度契合体现在哪里？二者如何结合？</h2>
+    </div>
+    <div class="q-tools">
+      <button type="button" class="mini-btn" data-action="star" data-id="28" aria-label="标为重点"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+      <button type="button" class="mini-btn" data-action="done" data-id="28" aria-label="标记已背"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+  </div>
+  <div class="mnemonic" data-action="toggle-mnemonic"><span class="mnemonic-label">口诀</span><span class="mnemonic-val">立场软实力 ｜ 结合：把握特性 + 两创 + 护遗产 + 强马建党精神 + 兴文化事业产业</span></div>
+  <ul class="points"><li class="point-subhead">【契合体现】</li><li class="point-item"><span class="point-num">1.</span><span class="point-text">坚守<span class="kw" tabindex="0">中华文化立场</span>，传承发展中华优秀传统文化，繁荣发展文化事业和文化产业，提升<span class="kw" tabindex="0">国家文化软实力</span>和<span class="kw" tabindex="0">中华文化影响力</span>。</span></li><li class="point-subhead">【如何结合】</li><li class="point-item"><span class="point-num">1.</span><span class="point-text">深刻把握<span class="kw" tabindex="0">中华文明的突出特性</span>。</span></li><li class="point-item"><span class="point-num">2.</span><span class="point-text">推动中华优秀传统文化<span class="kw" tabindex="0">创造性转化、创新性发展</span>（“两创”）。</span></li><li class="point-item"><span class="point-num">3.</span><span class="point-text">保护好、传承好<span class="kw" tabindex="0">文化遗产</span>。</span></li><li class="point-item"><span class="point-num">4.</span><span class="point-text">大力加强<span class="kw" tabindex="0">马克思主义理论建设</span>与主流舆论引导，践行<span class="kw" tabindex="0">社会主义核心价值观</span>，弘扬以<span class="kw" tabindex="0">伟大建党精神</span>为源头的精神谱系。</span></li><li class="point-item"><span class="point-num">5.</span><span class="point-text">繁荣发展<span class="kw" tabindex="0">文化事业和文化产业</span>，提升文化软实力和影响力，铸就社会主义文化新辉煌。</span></li></ul>
+  <div class="card-foot">
+    <button type="button" class="foot-btn" data-action="reveal-card"><span>进入单卡背本题</span></button>
+    <button type="button" class="foot-btn" data-action="done" data-id="28">标为已背</button>
+  </div>
+</article>
+
+<article class="q-card" data-id="29" data-idx="28">
+  <div class="q-head">
+    <div>
+      <div class="q-meta"><span class="q-chap-tag">第十一章</span><span>第 29 题</span></div>
+      <h2 class="q-title">为什么要“在发展中增进民生福祉”？</h2>
+    </div>
+    <div class="q-tools">
+      <button type="button" class="mini-btn" data-action="star" data-id="29" aria-label="标为重点"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+      <button type="button" class="mini-btn" data-action="done" data-id="29" aria-label="标记已背"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+  </div>
+  <div class="mnemonic" data-action="toggle-mnemonic"><span class="mnemonic-label">口诀</span><span class="mnemonic-val">国之大者落脚点 · 执政本质 · 生产根本目的 · 现代化应有之义</span></div>
+  <ul class="points"><li class="point-item"><span class="point-num">1.</span><span class="point-text"><span class="kw" tabindex="0">出发点与落脚点</span>：让人民生活越过越好，<span class="kw" tabindex="0">让人民生活幸福是“国之大者”</span>；坚持以人民为中心，使改革成果<span class="kw" tabindex="0">更多更公平惠及全体人民</span>。</span></li><li class="point-item"><span class="point-num">2.</span><span class="point-text">是坚持<span class="kw" tabindex="0">立党为公、执政为民</span>的本质要求。</span></li><li class="point-item"><span class="point-num">3.</span><span class="point-text">是<span class="kw" tabindex="0">社会主义生产</span>的根本目的。</span></li><li class="point-item"><span class="point-num">4.</span><span class="point-text">是全面建设社会主义现代化国家的<span class="kw" tabindex="0">应有之义</span>。</span></li></ul>
+  <div class="card-foot">
+    <button type="button" class="foot-btn" data-action="reveal-card"><span>进入单卡背本题</span></button>
+    <button type="button" class="foot-btn" data-action="done" data-id="29">标为已背</button>
+  </div>
+</article>
+
+<article class="q-card" data-id="30" data-idx="29">
+  <div class="q-head">
+    <div>
+      <div class="q-meta"><span class="q-chap-tag">第十二章</span><span>第 30 题</span></div>
+      <h2 class="q-title">如何理解生态与文明之间的关系？</h2>
+    </div>
+    <div class="q-tools">
+      <button type="button" class="mini-btn" data-action="star" data-id="30" aria-label="标为重点"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+      <button type="button" class="mini-btn" data-action="done" data-id="30" aria-label="标记已背"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+  </div>
+  <div class="mnemonic" data-action="toggle-mnemonic"><span class="mnemonic-label">口诀</span><span class="mnemonic-val">定兴衰 · 历史趋势 · 5000年生态文化 · 尊重顺应保护/两山</span></div>
+  <ul class="points"><li class="point-item"><span class="point-num">1.</span><span class="point-text"><span class="kw" tabindex="0">兴衰规律</span>：<span class="kw" tabindex="0">生态环境变化</span>直接影响<span class="kw" tabindex="0">文明的兴衰演替</span>。</span></li><li class="point-item"><span class="point-num">2.</span><span class="point-text"><span class="kw" tabindex="0">历史趋势</span>：<span class="kw" tabindex="0">生态文明</span>是人类文明发展的<span class="kw" tabindex="0">历史趋势</span>。</span></li><li class="point-item"><span class="point-num">3.</span><span class="point-text"><span class="kw" tabindex="0">中华底蕴</span>：中华民族向来尊重、热爱自然，5000多年中华文明孕育了丰富的<span class="kw" tabindex="0">生态文化</span>。</span></li><li class="point-item"><span class="point-num">4.</span><span class="point-text"><span class="kw" tabindex="0">现代化内在要求</span>：大自然是人类赖以生存发展的基本条件，<span class="kw" tabindex="0">尊重自然、顺应自然、保护自然</span>是内在要求；坚持<span class="kw" tabindex="0">绿水青山就是金山银山</span>，建设<span class="kw" tabindex="0">人与自然和谐共生的现代化</span>。</span></li></ul>
+  <div class="card-foot">
+    <button type="button" class="foot-btn" data-action="reveal-card"><span>进入单卡背本题</span></button>
+    <button type="button" class="foot-btn" data-action="done" data-id="30">标为已背</button>
+  </div>
+</article>
+
+<article class="q-card" data-id="31" data-idx="30">
+  <div class="q-head">
+    <div>
+      <div class="q-meta"><span class="q-chap-tag">第十二章</span><span>第 31 题</span></div>
+      <h2 class="q-title">如何理解绿水青山与金山银山之间的关系？</h2>
+    </div>
+    <div class="q-tools">
+      <button type="button" class="mini-btn" data-action="star" data-id="31" aria-label="标为重点"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+      <button type="button" class="mini-btn" data-action="done" data-id="31" aria-label="标记已背"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+  </div>
+  <div class="mnemonic" data-action="toggle-mnemonic"><span class="mnemonic-label">口诀</span><span class="mnemonic-val">生态 vs 财富 ｜ 一为基提供条件，二直接转化创造</span></div>
+  <ul class="points"><li class="point-item"><span class="point-num">1.</span><span class="point-text"><span class="kw" tabindex="0">概念界定</span>：“绿水青山”指<span class="kw" tabindex="0">良好生态环境与自然资源</span>；“金山银山”指<span class="kw" tabindex="0">经济发展成果与物质财富</span>。</span></li><li class="point-item"><span class="point-num">2.</span><span class="point-text"><span class="kw" tabindex="0">第一层含义</span>：绿水青山作为金山银山的<span class="kw" tabindex="0">基础</span>，可以为创造金山银山<span class="kw" tabindex="0">提供条件</span>。</span></li><li class="point-item"><span class="point-num">3.</span><span class="point-text"><span class="kw" tabindex="0">第二层含义</span>：利用绿水青山可以<span class="kw" tabindex="0">直接创造</span>出金山银山。</span></li></ul>
+  <div class="card-foot">
+    <button type="button" class="foot-btn" data-action="reveal-card"><span>进入单卡背本题</span></button>
+    <button type="button" class="foot-btn" data-action="done" data-id="31">标为已背</button>
+  </div>
+</article>
+
+<article class="q-card" data-id="32" data-idx="31">
+  <div class="q-head">
+    <div>
+      <div class="q-meta"><span class="q-chap-tag">第十二章</span><span>第 32 题</span></div>
+      <h2 class="q-title">中国为全球环境治理作出了哪些重要贡献？</h2>
+    </div>
+    <div class="q-tools">
+      <button type="button" class="mini-btn" data-action="star" data-id="32" aria-label="标为重点"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+      <button type="button" class="mini-btn" data-action="done" data-id="32" aria-label="标记已背"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+  </div>
+  <div class="mnemonic" data-action="toggle-mnemonic"><span class="mnemonic-label">口诀</span><span class="mnemonic-val">双碳 · 生物多样性 · 绿色一带一路 · 参与/贡献/引领者</span></div>
+  <ul class="points"><li class="point-item"><span class="point-num">1.</span><span class="point-text">积极参与全球气候治理，努力实现<span class="kw" tabindex="0">碳达峰和碳中和</span>。</span></li><li class="point-item"><span class="point-num">2.</span><span class="point-text">积极推进全球<span class="kw" tabindex="0">生物多样性治理</span>，落实联合国<span class="kw" tabindex="0">生态系统恢复10年行动计划</span>。</span></li><li class="point-item"><span class="point-num">3.</span><span class="point-text">积极打造<span class="kw" tabindex="0">绿色“一带一路”</span>。</span></li><li class="point-item"><span class="point-num">4.</span><span class="point-text">致力于推动共建<span class="kw" tabindex="0">地球生命共同体</span>，成为全球生态文明建设的重要<span class="kw" tabindex="0">参与者、贡献者、引领者</span>。</span></li></ul>
+  <div class="card-foot">
+    <button type="button" class="foot-btn" data-action="reveal-card"><span>进入单卡背本题</span></button>
+    <button type="button" class="foot-btn" data-action="done" data-id="32">标为已背</button>
+  </div>
+</article>
+
+<article class="q-card" data-id="33" data-idx="32">
+  <div class="q-head">
+    <div>
+      <div class="q-meta"><span class="q-chap-tag">第十三至十五章</span><span>第 33 题</span></div>
+      <h2 class="q-title">为什么说政治安全是国家安全的根本？</h2>
+    </div>
+    <div class="q-tools">
+      <button type="button" class="mini-btn" data-action="star" data-id="33" aria-label="标为重点"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+      <button type="button" class="mini-btn" data-action="done" data-id="33" aria-label="标记已背"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+  </div>
+  <div class="mnemonic" data-action="toggle-mnemonic"><span class="mnemonic-label">口诀</span><span class="mnemonic-val">主权政权制度意识形态 · 国家安全的“心脏”</span></div>
+  <ul class="points"><li class="point-item"><span class="point-num">1.</span><span class="point-text"><span class="kw" tabindex="0">最根本需求</span>：政治安全涉及<span class="kw" tabindex="0">国家主权、政权、制度和意识形态</span>的稳固，是一切国家生存发展的<span class="kw" tabindex="0">基础条件</span>。</span></li><li class="point-item"><span class="point-num">2.</span><span class="point-text"><span class="kw" tabindex="0">心脏比喻</span>：政治安全决定和影响<span class="kw" tabindex="0">经济、军事、社会</span>等各领域安全；在国家安全体系中，政治安全是<span class="kw" tabindex="0">心脏</span>，心脏停跳，再强壮的机体也会失去生机。</span></li></ul>
+  <div class="card-foot">
+    <button type="button" class="foot-btn" data-action="reveal-card"><span>进入单卡背本题</span></button>
+    <button type="button" class="foot-btn" data-action="done" data-id="33">标为已背</button>
+  </div>
+</article>
+
+<article class="q-card" data-id="34" data-idx="33">
+  <div class="q-head">
+    <div>
+      <div class="q-meta"><span class="q-chap-tag">第十三至十五章</span><span>第 34 题</span></div>
+      <h2 class="q-title">如何理解统筹发展和安全的重要意义？</h2>
+    </div>
+    <div class="q-tools">
+      <button type="button" class="mini-btn" data-action="star" data-id="34" aria-label="标为重点"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+      <button type="button" class="mini-btn" data-action="done" data-id="34" aria-label="标记已背"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+  </div>
+  <div class="mnemonic" data-action="toggle-mnemonic"><span class="mnemonic-label">口诀</span><span class="mnemonic-val">治国重大原则 · 发展(动力/最大安全)安全(保障) · 两翼双轮互促互保</span></div>
+  <ul class="points"><li class="point-item"><span class="point-num">1.</span><span class="point-text"><span class="kw" tabindex="0">重大原则</span>：是党和国家的基础性工作、治国理政的<span class="kw" tabindex="0">重大原则</span>，能把握国家安全主动权，加快构建<span class="kw" tabindex="0">新安全格局</span>。</span></li><li class="point-item"><span class="point-num">2.</span><span class="point-text"><span class="kw" tabindex="0">动力与保障</span>：发展解决<span class="kw" tabindex="0">动力问题</span>（基础性、根本性，<span class="kw" tabindex="0">发展就是最大的安全</span>）；安全解决<span class="kw" tabindex="0">保障问题</span>（确保行稳致远的坚强柱石）。</span></li><li class="point-item"><span class="point-num">3.</span><span class="point-text"><span class="kw" tabindex="0">一体两翼、驱动双轮</span>：必须同步推进、一起谋划部署；既用发展成果筑牢安全实力，又以安全环境护航发展，做到<span class="kw" tabindex="0">以发展促安全、以安全保发展</span>。</span></li></ul>
+  <div class="card-foot">
+    <button type="button" class="foot-btn" data-action="reveal-card"><span>进入单卡背本题</span></button>
+    <button type="button" class="foot-btn" data-action="done" data-id="34">标为已背</button>
+  </div>
+</article>
+
+<article class="q-card" data-id="35" data-idx="34">
+  <div class="q-head">
+    <div>
+      <div class="q-meta"><span class="q-chap-tag">第十三至十五章</span><span>第 35 题</span></div>
+      <h2 class="q-title">为什么说“一国两制”是中国特色社会主义的一个伟大创举？</h2>
+    </div>
+    <div class="q-tools">
+      <button type="button" class="mini-btn" data-action="star" data-id="35" aria-label="标为重点"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+      <button type="button" class="mini-btn" data-action="done" data-id="35" aria-label="标记已背"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+  </div>
+  <div class="mnemonic" data-action="toggle-mnemonic"><span class="mnemonic-label">口诀</span><span class="mnemonic-val">制度创新 · 和平统一构想 · 国际新思路新方案</span></div>
+  <ul class="points"><li class="point-item"><span class="point-num">1.</span><span class="point-text">“一国两制”是中国特色社会主义<span class="kw" tabindex="0">制度创新</span>的重要成果。</span></li><li class="point-item"><span class="point-num">2.</span><span class="point-text">“一国两制”是中国共产党领导人民实现<span class="kw" tabindex="0">祖国和平统一</span>的伟大构想。</span></li><li class="point-item"><span class="point-num">3.</span><span class="point-text">“一国两制”为<span class="kw" tabindex="0">国际社会解决类似问题</span>提供了<span class="kw" tabindex="0">新思路、新方案</span>。</span></li></ul>
+  <div class="card-foot">
+    <button type="button" class="foot-btn" data-action="reveal-card"><span>进入单卡背本题</span></button>
+    <button type="button" class="foot-btn" data-action="done" data-id="35">标为已背</button>
+  </div>
+</article>
+
+<article class="q-card" data-id="36" data-idx="35">
+  <div class="q-head">
+    <div>
+      <div class="q-meta"><span class="q-chap-tag">第十六章</span><span>第 36 题</span></div>
+      <h2 class="q-title">为什么说当今世界百年未有之大变局加速演进？</h2>
+    </div>
+    <div class="q-tools">
+      <button type="button" class="mini-btn" data-action="star" data-id="36" aria-label="标为重点"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+      <button type="button" class="mini-btn" data-action="done" data-id="36" aria-label="标记已背"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+  </div>
+  <div class="mnemonic" data-action="toggle-mnemonic"><span class="mnemonic-label">口诀</span><span class="mnemonic-val">潮流vs风险 · 力量对比 · 科技产业 · 体系秩序 · 三变入动荡变革期</span></div>
+  <ul class="points"><li class="point-item"><span class="point-num">1.</span><span class="point-text"><span class="kw" tabindex="0">两面大势</span>：一方面<span class="kw" tabindex="0">多极化、全球化、信息化、多样化</span>深入发展，<span class="kw" tabindex="0">和平发展合作共赢</span>潮流不可阻挡；另一方面不稳定性不确定性突出，<span class="kw" tabindex="0">全球性问题加剧</span>，危机风险交织叠加。</span></li><li class="point-item"><span class="point-num">2.</span><span class="point-text"><span class="kw" tabindex="0">国际力量对比</span>深刻变化。</span></li><li class="point-item"><span class="point-num">3.</span><span class="point-text"><span class="kw" tabindex="0">新一轮科技革命和产业变革</span>深入发展。</span></li><li class="point-item"><span class="point-num">4.</span><span class="point-text"><span class="kw" tabindex="0">国际体系和国际秩序</span>深度调整。</span></li><li class="point-item"><span class="point-num">5.</span><span class="point-text"><span class="kw" tabindex="0">世界之变、时代之变、历史之变</span>正以前所未有的方式展开，世界进入<span class="kw" tabindex="0">新的动荡变革期</span>。</span></li></ul>
+  <div class="card-foot">
+    <button type="button" class="foot-btn" data-action="reveal-card"><span>进入单卡背本题</span></button>
+    <button type="button" class="foot-btn" data-action="done" data-id="36">标为已背</button>
+  </div>
+</article>
+
+<article class="q-card" data-id="37" data-idx="36">
+  <div class="q-head">
+    <div>
+      <div class="q-meta"><span class="q-chap-tag">第十六章</span><span>第 37 题</span></div>
+      <h2 class="q-title">构建人类命运共同体的丰富内涵和价值理念是什么？如何理解高质量共建“一带一路”是重要实践平台？</h2>
+    </div>
+    <div class="q-tools">
+      <button type="button" class="mini-btn" data-action="star" data-id="37" aria-label="标为重点"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+      <button type="button" class="mini-btn" data-action="done" data-id="37" aria-label="标记已背"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+  </div>
+  <div class="mnemonic" data-action="toggle-mnemonic"><span class="mnemonic-label">口诀</span><span class="mnemonic-val">风雨同舟 + 五个世界 ｜ 一带一路：互联互通 + 公共产品康庄大道 + 制度开放共赢</span></div>
+  <ul class="points"><li class="point-subhead">【内涵与理念】</li><li class="point-item"><span class="point-num">1.</span><span class="point-text"><span class="kw" tabindex="0">命运相连</span>：每个民族每个国家的前途命运紧紧相连，应<span class="kw" tabindex="0">风雨同舟、荣辱与共</span>，把地球建成和睦大家庭。</span></li><li class="point-item"><span class="point-num">2.</span><span class="point-text"><span class="kw" tabindex="0">五个世界</span>：携手建设<span class="kw" tabindex="0">持久和平、普遍安全、共同繁荣、开放包容、清洁美丽</span>的世界。</span></li><li class="point-subhead">【“一带一路”实践平台】</li><li class="point-item"><span class="point-num">1.</span><span class="point-text"><span class="kw" tabindex="0">核心内涵</span>：源于中国、更属于世界；促进<span class="kw" tabindex="0">基础设施建设和互联互通</span>，加强<span class="kw" tabindex="0">经济政策协调和发展战略对接</span>，实现共同繁荣。</span></li><li class="point-item"><span class="point-num">2.</span><span class="point-text"><span class="kw" tabindex="0">国际公共产品</span>：追求<span class="kw" tabindex="0">发展</span>、崇尚<span class="kw" tabindex="0">共赢</span>、传递<span class="kw" tabindex="0">希望</span>，跨越不同地域、阶段与文明，是迈向人类命运共同体的<span class="kw" tabindex="0">康庄大道</span>。</span></li><li class="point-item"><span class="point-num">3.</span><span class="point-text"><span class="kw" tabindex="0">互利共赢</span>：造福沿线各国人民，提升国内开放水平，推动<span class="kw" tabindex="0">制度型开放</span>，构建广泛朋友圈，实现共建国家<span class="kw" tabindex="0">互利共赢</span>。</span></li></ul>
+  <div class="card-foot">
+    <button type="button" class="foot-btn" data-action="reveal-card"><span>进入单卡背本题</span></button>
+    <button type="button" class="foot-btn" data-action="done" data-id="37">标为已背</button>
+  </div>
+</article>
+  </main>
+
+  <section class="focus-container" id="focusContainer" aria-label="单卡背诵">
+    <div class="focus-card" id="focusCard"></div>
+    <div class="focus-nav">
+      <button type="button" class="nav-btn" id="btnPrev">上一题</button>
+      <span class="focus-counter" id="focusCounter">1 / 37</span>
+      <button type="button" class="nav-btn primary" id="btnNext">下一题</button>
+    </div>
+  </section>
+</div>
+
+<div class="dock-wrap">
+  <div class="dock" role="toolbar" aria-label="背诵控制栏">
+    <button type="button" class="dock-btn" id="btnViewMode">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 9h8M8 13h5"/></svg>
+      <span id="viewModeLabel">单卡背</span>
+    </button>
+    <button type="button" class="dock-btn" id="btnMaskMode">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+      <span id="maskModeLabel">挖空默背</span>
+    </button>
+    <button type="button" class="dock-btn" id="btnUnmastered">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg>
+      <span>仅未背</span>
+    </button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  document.documentElement.classList.add("js-ready");
+
+  var QUESTIONS = [
+  {
+    id: 1, chap: "导论", chapGroup: "导论",
+    q: "习近平新时代中国特色社会主义思想创立的时代背景是什么？",
+    mnemonic: "世界大变局 · 复兴关键期 · 进入新时代",
+    points: [
+      "当今世界正经历【百年未有之大变局】。",
+      "【中华民族伟大复兴】正处于【关键时期】。",
+      "【中国特色社会主义进入新时代】，【科学社会主义】在21世纪展现出强大生命力。"
+    ]
+  },
+  {
+    id: 2, chap: "导论", chapGroup: "导论",
+    q: "如何正确理解“两个结合”是习近平新时代中国特色社会主义思想创立的必由之路？",
+    mnemonic: "最大法宝 + 理论贡献 + 实际（矢射的）+ 文化（夯双基）",
+    points: [
+      "【最大法宝】：马基原理同【中国具体实际】、同【中华优秀传统文化】相结合的重大成果，是党探索中特道路得出的规律性认识。",
+      "【理论贡献】：对坚持和发展马克思主义作出的【重大理论贡献】。",
+      "【同具体实际结合】：用马克思主义之【“矢”】，去射新时代中国之【“的”】。",
+      "【同优秀传统文化结合】：不断夯实马克思主义中国化时代化的【历史基础】和【群众基础】。"
+    ]
+  },
+  {
+    id: 3, chap: "导论", chapGroup: "导论",
+    q: "习近平新时代中国特色社会主义思想创立的历史地位是什么？",
+    mnemonic: "新飞跃 · 新境界 · 魂脉根脉主体性 · 指南与根本遵循",
+    points: [
+      "【新的飞跃】：是【当代中国马克思主义】、【21世纪马克思主义】、【中华文化和中国精神的时代精华】，实现了马克思主义中国化时代化【新的飞跃】。",
+      "【开辟新境界】：继承发展马列毛邓三科，是马克思主义在当代中国发展的最新理论成果，开辟了中国化时代化【新境界】。",
+      "【文化主体性】：使马克思主义【魂脉】和中华优秀传统文化【根脉】内在贯通、相互成就，是中华民族【文化主体性】最有力的体现。",
+      "【行动指南】：是全党全国各族人民实现民族复兴的【行动指南】，是新时代党和国家事业发展的【根本遵循】。"
+    ]
+  },
+  {
+    id: 4, chap: "第一章", chapGroup: "一二章",
+    q: "为什么说中国特色社会主义是历史和人民的选择？",
+    mnemonic: "深厚基础 → 建党革命 → 改开成就 → 开创新时代 → 六维时间线",
+    points: [
+      "【深厚基础】：具有深厚【历史渊源】和广泛【现实基础】，是实现民族复兴的正确道路。",
+      "【建党与革命】：中国共产党【应运而生】，毛泽东提出经【新民主主义革命走向社会主义】，为中国革命指明方向。",
+      "【改开伟大成就】：经济总量跃居【世界第二】，人民生活从温饱不足迈向【全面小康】，中国【大踏步赶上了时代】。",
+      "【开创新时代】：习近平准确把握历史新方位，统揽【四个伟大】，推进总体与战略布局，开创【中国特色社会主义新时代】。",
+      "【六维历史结论】：在改开【40多年】、新中国【70多年】、建党【100多年】、近代【180多年】、世界社会主义【500多年】、中华文明【5000多年】历程中得来，是【历史的结论、人民的选择】。"
+    ]
+  },
+  {
+    id: 5, chap: "第一章", chapGroup: "一二章",
+    q: "为什么要坚定中国特色社会主义道路自信、理论自信、制度自信、文化自信？",
+    mnemonic: "路（路径科学）· 理（思想正确）· 制（体系完善不变色）· 文（血脉凝聚力）",
+    points: [
+      "【道路自信】→ 确保【实现路径科学】：既有【理论科学性】（马基原理+中国实际），又有【实践成效性】（生产力、综合国力、人民生活快速提升）。",
+      "【理论自信】→ 确保【指导思想正确】：科学理论【来源于伟大实践】，又【反过来指导实践】。",
+      "【制度自信】→ 确保【制度体系完善】：制度问题更具【根本性、全局性、稳定性、长期性】，关系党和国家【是否改变颜色】。",
+      "【文化自信】→ 确保【精神文明进步】：文化是【民族血脉】和【精神家园】，能激发全民族团结奋进的【强大凝聚力】。"
+    ]
+  },
+  {
+    id: 6, chap: "第二章", chapGroup: "一二章",
+    q: "如何理解中国式现代化的中国特色和本质要求？",
+    mnemonic: "党领导的社现 · 共同特征+本国国情 · 首记“人口规模巨大”等五特色",
+    points: [
+      "【根本定性】：中国式现代化是【中国共产党领导】的【社会主义现代化】。",
+      "【共性与个性】：既有各国现代化的【共同特征】，更有基于自己国情的【中国特色】。",
+      "【核心任务】：全面建设社会主义现代化国家、以中国式现代化全面推进【中华民族伟大复兴】，必须切实把握好中国特色和本质要求。",
+      "【鲜明特征】：中国式现代化是【人口规模巨大】的现代化（含共同富裕、两文明协调、人与自然和谐共生、和平发展道路）。"
+    ]
+  },
+  {
+    id: 7, chap: "第二章", chapGroup: "一二章",
+    q: "如何理解中国式现代化的重大意义？",
+    mnemonic: "全新文明形态 · 全新现代化模式 · 超越西方 · 发展中国家新选择",
+    points: [
+      "【全新人类文明形态】：深深植根于中华优秀传统文化，体现【科学社会主义先进本质】，借鉴吸收人类一切优秀文明成果，代表人类文明进步方向。",
+      "【全新现代化模式】：提供了一种【全新的现代化模式】。",
+      "【重大超越】：是对【西方式现代化】理论和实践的【重大超越】。",
+      "【全新选择】：为【广大发展中国家】提供了【全新选择】。"
+    ]
+  },
+  {
+    id: 8, chap: "第三章", chapGroup: "三四章",
+    q: "如何理解中国共产党领导是中国特色社会主义制度的最大优势？",
+    mnemonic: "党创建 → 根本保障 → 引领锻造 → 保证有效发挥",
+    points: [
+      "中国特色社会主义制度是【党领导人民创建】的。",
+      "党的领导是充分发挥中国特色社会主义制度优势的【根本保障】。",
+      "党以【自身优势】引领和锻造了中国特色社会主义制度优势。",
+      "党的自身优势保证了中国特色社会主义制度优势的【有效发挥】。"
+    ]
+  },
+  {
+    id: 9, chap: "第三章", chapGroup: "三四章",
+    q: "如何理解加强党的全面领导为新时代党和国家事业发展提供了坚强保证？",
+    mnemonic: "坚强核心 · 理论总揽 · 四力主心骨 · 最高权威全覆盖",
+    points: [
+      "【坚强领导核心】：在历史奋斗中形成，是【人民当家作主】的可靠保障，关乎中特性质方向命运，是【民族复兴的根本保证】。",
+      "【理论与统筹优势】：以马克思主义为指南提供【强大理论优势】；集中全党全国力量，发挥【总揽全局、协调各方】作用。",
+      "【“四力”与主心骨】：显著增强【政治领导力、思想引领力、群众组织力、社会号召力】，使党成为风雨来袭时最可靠的【主心骨】。",
+      "【全面系统整体】：党是【最高政治领导力量】，坚持【党对一切工作的领导】，维护【党中央权威和集中统一领导】，落实到国家治理各领域各方面各环节。"
+    ]
+  },
+  {
+    id: 10, chap: "第四章", chapGroup: "三四章",
+    q: "如何理解“江山就是人民，人民就是江山”的深刻内涵？",
+    mnemonic: "一切为了人民（试金石/根本立场）+ 一切依靠人民（力量之源/胜利之本）",
+    points: [
+      "【一切为了人民】的庄严承诺：【为什么人的问题】是检验政党政权性质的【试金石】；【人民立场】是党的根本政治立场；最高利益和核心价值是【全心全意为人民服务、为人民谋幸福】。",
+      "【一切依靠人民】的铿锵宣示：党是在同人民群众的密切联系中成长发展壮大的，人民是党的【力量之源】和【胜利之本】。"
+    ]
+  },
+  {
+    id: 11, chap: "第五/九/十七章", chapGroup: "五九十七",
+    q: "新发展阶段要继续全面深化改革开放的原因与意义？",
+    mnemonic: "因：动力+矛盾+经验+必然 ｜ 意：法宝+必由之路(四面貌)+必然+别无他途",
+    points: [
+      "__【原因】__",
+      "全面深化改革开放是新时代坚持和发展中国特色社会主义的【根本动力】。",
+      "改革开放永无止境是【社会基本矛盾运动规律】的深刻反映。",
+      "改革开放永无止境是总结【世界社会主义实践经验】得出的重要结论。",
+      "改革开放永无止境是推进【党和人民事业发展】的必然要求。",
+      "__【意义】__",
+      "是党和人民【大踏步赶上时代】的【重要法宝】，是实现两个百年目标与民族复兴的强大动力。",
+      "是坚持和发展中特的【必由之路】，极大改变了中国、中华民族、中国人民、中国共产党【四个面貌】。",
+      "是完成【新时代目标任务】的必然要求。",
+      "中国要前进就要全面深化改革开放，【别无他途】。"
+    ]
+  },
+  {
+    id: 12, chap: "第五/九/十七章", chapGroup: "五九十七",
+    q: "如何正确认识建设社会主义法治国家必须坚持党的领导？",
+    mnemonic: "最本质保证 · 法治之魂（三统一）· 三善于（主张/人选/政权）",
+    points: [
+      "【最根本保证】：党的领导是中国特色社会主义【最本质的特征】，是社会主义法治【最根本的保证】。",
+      "【法治之魂（三个统一）】：是与西方资本主义法治【最大的区别】；把【依法治国、依法执政、依法行政】统一起来，把党总揽全局同各国家机关【依法依章程履职】统一起来，把党领导立法执法同【坚持在宪法法律范围内活动】统一起来。",
+      "【三个善于】：善于使【党的主张】经法定程序成为【国家意志】；善于使【党组织推荐人选】成为政权机关领导；善于通过【国家政权机关】实施党对国家和社会的领导，维护党和国家权威与团结统一。"
+    ]
+  },
+  {
+    id: 13, chap: "第五/九/十七章", chapGroup: "五九十七",
+    q: "如何理解以伟大自我革命引领伟大社会革命？",
+    mnemonic: "基础先导 · 根本目的 · 实践统一 · 机制（四个自我+四种能力）",
+    points: [
+      "党的自我革命是伟大社会革命的【基础和先导】。",
+      "伟大社会革命是党的自我革命的【根本目的】。",
+      "党的自我革命和伟大社会革命统一于【新时代中国特色社会主义伟大实践】中。",
+      "【引领机制】：【四个自我】（自我净化、完善、革新、提高）是主要途径；【四种能力】为自我革命引领社会革命提供可能性和保障。"
+    ]
+  },
+  {
+    id: 14, chap: "第六章", chapGroup: "第六章",
+    q: "为什么说我国经济发展进入了新阶段？",
+    mnemonic: "三期叠加新常态 · 速方结动四转向 · 迈向第二个百年",
+    points: [
+      "【“三期叠加”新常态】：增长速度【换挡期】、结构调整【阵痛期】、前期刺激政策【消化期】三期叠加，进入新常态。",
+      "【转向高质量发展】：速度（高速→【中高速】）、方式（规模速度→【质量效率】）、结构（增量扩能→【调存量、优增量】）、动力（要素投入→【创新驱动】），由高速增长转向【高质量发展】。",
+      "【历史新方位】：处于社会主义初级阶段重要阶段，迎来【站起来、富起来到强起来】的历史性跨越，向【第二个百年奋斗目标】进军。"
+    ]
+  },
+  {
+    id: 15, chap: "第六章", chapGroup: "第六章",
+    q: "如何贯彻新发展理念？",
+    mnemonic: "创(动力) · 协(不平衡) · 绿(人与自然) · 开(内外联动) · 共(公平正义)",
+    points: [
+      "【总定位】：【创新、协调、绿色、开放、共享】是管全局、管根本、管长远的导向，具有战略性、纲领性、引领性。",
+      "【创新发展】→ 解决【发展动力】问题：补齐科技短板（经济大个头的【阿喀琉斯之踵】）。",
+      "【协调发展】→ 解决【发展不平衡】问题：统筹区域、城乡、经济社会、两文明、经济国防，避免【木桶效应】。",
+      "【绿色发展】→ 解决【人与自然和谐】问题：应对资源约束趋紧、环境污染严重、生态系统退化。",
+      "【开放发展】→ 解决【发展内外联动】问题：用好【国际国内两个市场、两种资源】，增强国际话语权与规则本领。",
+      "【共享发展】→ 解决【社会公平正义】问题：做大并分好【“蛋糕”】，缩小收入差距与公共服务差距。"
+    ]
+  },
+  {
+    id: 16, chap: "第六章", chapGroup: "第六章",
+    q: "如何构建新发展格局？",
+    mnemonic: "关键通循环 · 本质靠自强 · 基点扩内需 · 高水平开放",
+    points: [
+      "【关键】在于【经济循环的畅通无阻】。",
+      "【最本质特征】是实现【高水平的自立自强】。",
+      "要把【战略基点】放在【扩大内需】上。",
+      "是实行【高水平对外开放】的需要。"
+    ]
+  },
+  {
+    id: 17, chap: "第六章", chapGroup: "第六章",
+    q: "为什么必须要推进高质量发展？",
+    mnemonic: "经济持续健康 · 适应主要矛盾 · 遵循螺旋质变规律",
+    points: [
+      "是保持经济【持续健康发展】的必然要求：形成优质高效多样化供给体系，在更高水平实现【供求均衡】。",
+      "是适应我国【社会主要矛盾变化】的必然要求：破解发展不平衡不充分，满足人民个性化、多样化、不断升级的需求。",
+      "是遵循【经济发展规律】的必然要求：经济发展呈【螺旋式上升】，量积累到一定阶段必然转向【质的提升】。"
+    ]
+  },
+  {
+    id: 18, chap: "第六章", chapGroup: "第六章",
+    q: "社会主义基本经济制度包括什么？如何进一步坚持和完善？",
+    mnemonic: "三制度（所有制/分配/市场）+ 两个毫不动摇 + 统一不对立",
+    points: [
+      "【三大内容】：【公有制为主体、多种所有制共同发展】；【按劳分配为主体、多种分配方式并存】；【社会主义市场经济体制】。",
+      "必须【毫不动摇巩固和发展公有制经济】。",
+      "必须【毫不动摇鼓励、支持和引导非公有制经济】。",
+      "坚持公有制为主体与促进非公有制经济发展【统一于社会主义现代化进程】，【不能把两者对立起来】。"
+    ]
+  },
+  {
+    id: 19, chap: "第七章", chapGroup: "第七章",
+    q: "如何理解坚持教育优先发展、科技自立自强、人才引领驱动是中国式现代化的必然选择？",
+    mnemonic: "基础战略支撑（本/关/基 + 三第一）+ 国际新动能 + 补差三战略",
+    points: [
+      "【围绕战略需求】：紧扣现代化战略需求，遵循教育科技人才事业客观规律。",
+      "【基础性、战略性支撑】：教育是【根本】、科技是【关键】、人才是【基础】；坚持【科技第一生产力、人才第一资源、创新第一动力】，加快建设教育、科技、人才强国。",
+      "【国际竞争与新动能】：新一轮科技革命重构全球版图，我国高质量发展面临【质量、效率、动力变革】，迫切需要新动能。",
+      "【补短板赢主动】：对标国际先进尚有差距，必须深入实施【科教兴国、人才强国、创新驱动】三大战略，在国际竞争中赢得主动。"
+    ]
+  },
+  {
+    id: 20, chap: "第七章", chapGroup: "第七章",
+    q: "怎样办好人民满意的教育？",
+    mnemonic: "公平 · 高质量 · 服务社会 · 改革创新 · 教师基础",
+    points: [
+      "大力推进【教育公平】。",
+      "加快建设【高质量教育体系】。",
+      "提升教育【服务经济社会发展】的能力。",
+      "坚持深化【教育改革创新】。",
+      "坚持把【教师队伍建设】作为【基础工作】。"
+    ]
+  },
+  {
+    id: 21, chap: "第七章", chapGroup: "第七章",
+    q: "如何理解高水平科技自立自强的重大意义？",
+    mnemonic: "强盛基石 · 避险护利 · 格局高质生活 · 举国核心攻关",
+    points: [
+      "是国家强盛和民族复兴的【战略基石】。",
+      "是应对【风险挑战】和维护【国家利益】的必然选择。",
+      "是构建【新发展格局】、推动【高质量发展】、满足【人民美好生活需要】的内在要求。",
+      "是国家强盛之基、安全之要；必须走中国特色自主创新道路，发挥【新型举国体制优势】，加快【关键核心技术攻关】。"
+    ]
+  },
+  {
+    id: 22, chap: "第七章", chapGroup: "第七章",
+    q: "如何加快建设世界人才中心和创新高地？",
+    mnemonic: "聚英才 · 顶层谋划 · 战略布局 · 自主培养",
+    points: [
+      "【聚天下英才而用之】。",
+      "把握【战略主动】，做好【顶层设计和战略谋划】。",
+      "需要进行【战略布局】。",
+      "必须走好【人才自主培养之路】。"
+    ]
+  },
+  {
+    id: 23, chap: "第八章", chapGroup: "第八章",
+    q: "为什么不能搬来一座民主的“飞来峰”？",
+    mnemonic: "全过程本质 · 历史具体合国情 · 经济基础新型民主 · 现代化必备",
+    points: [
+      "【本质属性】：【人民民主】是社会主义的生命，【全过程人民民主】是社会主义民主政治的【本质属性】。",
+      "【历史性与国情适配】：民主是全人类共同价值，但更是【历史的、具体的】，植根于本国历史文化传统与实践探索，必须【与本国国情相适应】。",
+      "【一贯理念】：民主是中国共产党和中国人民始终不渝坚持的重要理念。",
+      "【新型民主】：建立在【社会主义经济基础】之上，体现国家性质与制度本质要求。",
+      "【现代化应有之义】：发展社会主义民主政治是全面建设现代化国家的内在要求和重要目标。",
+      "【实践结论】：没有民主就没有社会主义、现代化和民族复兴，必须坚定不移走【符合中国国情的政治发展道路】。"
+    ]
+  },
+  {
+    id: 24, chap: "第八章", chapGroup: "第八章",
+    q: "如何理解坚持党的领导、人民当家作主、依法治国有机统一？",
+    mnemonic: "党(根本保证) · 民(本质核心) · 法(基本方略) · 实践统一不分割",
+    points: [
+      "【党的领导】：是人民当家作主和依法治国的【根本保证】。",
+      "【人民当家作主】：是社会主义民主政治的【本质和核心要求】，是政治文明建设的根本出发点和归宿。",
+      "【依法治国】：是党领导人民治理国家的【基本方略】，与人民民主、党的领导相辅相成、相互促进。",
+      "【有机统一】：三者必须统一于中特民主政治伟大实践中，【决不能分割或对立起来】。"
+    ]
+  },
+  {
+    id: 25, chap: "第八章", chapGroup: "第八章",
+    q: "如何健全和完善人民当家作主的制度体系？",
+    mnemonic: "一根本（人大）+ 三基本（政党协商 / 民族区域 / 基层自治）",
+    points: [
+      "坚持和完善【人民代表大会制度】。",
+      "坚持和完善【中国共产党领导的多党合作和政治协商制度】。",
+      "坚持【民族区域自治制度】。",
+      "完善【基层群众自治制度】。"
+    ]
+  },
+  {
+    id: 26, chap: "第十章", chapGroup: "十十一章",
+    q: "如何解释意识形态工作是为国家立心、为民族立魂的工作？",
+    mnemonic: "定命运（旗帜/道路/政治安全）+ 马指导根本制度 + 主流舆论凝聚引领",
+    points: [
+      "【极端重要性】：决定一个国家、一个民族的【生存发展、前途命运】；【关乎旗帜、关乎道路、关乎国家政治安全】，决定文化前进方向和发展道路。",
+      "【建设要求】：坚持【马克思主义在意识形态领域指导地位的根本制度】，加强理论建设，塑造【主流舆论新格局】，建设具有强大【凝聚力和引领力】的社会主义意识形态。"
+    ]
+  },
+  {
+    id: 27, chap: "第十章", chapGroup: "十十一章",
+    q: "结合自身实际，谈谈如何将社会主义核心价值观内化为精神追求、外化为自觉行动？",
+    mnemonic: "八字真经：勤学 · 修德 · 明辨 · 笃实",
+    points: [
+      "【勤学】：下苦功夫求真学问，贵在【勤奋、钻研、有恒】，把所学知识内化于心。",
+      "【修德】：加强道德修养与实践，立意高远又立足平实，从小事小节修好【公德、私德】。",
+      "【明辨】：善于【明辨是非、决断选择】，关键在于学会思考、善于分析、正确抉择。",
+      "【笃实】：扎扎实实干事、踏踏实实做人，道不可坐论、德不能空谈，于实处用力、【知行合一】。"
+    ]
+  },
+  {
+    id: 28, chap: "第十章", chapGroup: "十十一章",
+    q: "马克思主义基本原理同中华优秀传统文化的高度契合体现在哪里？二者如何结合？",
+    mnemonic: "立场软实力 ｜ 结合：把握特性 + 两创 + 护遗产 + 强马建党精神 + 兴文化事业产业",
+    points: [
+      "__【契合体现】__",
+      "坚守【中华文化立场】，传承发展中华优秀传统文化，繁荣发展文化事业和文化产业，提升【国家文化软实力】和【中华文化影响力】。",
+      "__【如何结合】__",
+      "深刻把握【中华文明的突出特性】。",
+      "推动中华优秀传统文化【创造性转化、创新性发展】（“两创”）。",
+      "保护好、传承好【文化遗产】。",
+      "大力加强【马克思主义理论建设】与主流舆论引导，践行【社会主义核心价值观】，弘扬以【伟大建党精神】为源头的精神谱系。",
+      "繁荣发展【文化事业和文化产业】，提升文化软实力和影响力，铸就社会主义文化新辉煌。"
+    ]
+  },
+  {
+    id: 29, chap: "第十一章", chapGroup: "十十一章",
+    q: "为什么要“在发展中增进民生福祉”？",
+    mnemonic: "国之大者落脚点 · 执政本质 · 生产根本目的 · 现代化应有之义",
+    points: [
+      "【出发点与落脚点】：让人民生活越过越好，【让人民生活幸福是“国之大者”】；坚持以人民为中心，使改革成果【更多更公平惠及全体人民】。",
+      "是坚持【立党为公、执政为民】的本质要求。",
+      "是【社会主义生产】的根本目的。",
+      "是全面建设社会主义现代化国家的【应有之义】。"
+    ]
+  },
+  {
+    id: 30, chap: "第十二章", chapGroup: "第十二章",
+    q: "如何理解生态与文明之间的关系？",
+    mnemonic: "定兴衰 · 历史趋势 · 5000年生态文化 · 尊重顺应保护/两山",
+    points: [
+      "【兴衰规律】：【生态环境变化】直接影响【文明的兴衰演替】。",
+      "【历史趋势】：【生态文明】是人类文明发展的【历史趋势】。",
+      "【中华底蕴】：中华民族向来尊重、热爱自然，5000多年中华文明孕育了丰富的【生态文化】。",
+      "【现代化内在要求】：大自然是人类赖以生存发展的基本条件，【尊重自然、顺应自然、保护自然】是内在要求；坚持【绿水青山就是金山银山】，建设【人与自然和谐共生的现代化】。"
+    ]
+  },
+  {
+    id: 31, chap: "第十二章", chapGroup: "第十二章",
+    q: "如何理解绿水青山与金山银山之间的关系？",
+    mnemonic: "生态 vs 财富 ｜ 一为基提供条件，二直接转化创造",
+    points: [
+      "【概念界定】：“绿水青山”指【良好生态环境与自然资源】；“金山银山”指【经济发展成果与物质财富】。",
+      "【第一层含义】：绿水青山作为金山银山的【基础】，可以为创造金山银山【提供条件】。",
+      "【第二层含义】：利用绿水青山可以【直接创造】出金山银山。"
+    ]
+  },
+  {
+    id: 32, chap: "第十二章", chapGroup: "第十二章",
+    q: "中国为全球环境治理作出了哪些重要贡献？",
+    mnemonic: "双碳 · 生物多样性 · 绿色一带一路 · 参与/贡献/引领者",
+    points: [
+      "积极参与全球气候治理，努力实现【碳达峰和碳中和】。",
+      "积极推进全球【生物多样性治理】，落实联合国【生态系统恢复10年行动计划】。",
+      "积极打造【绿色“一带一路”】。",
+      "致力于推动共建【地球生命共同体】，成为全球生态文明建设的重要【参与者、贡献者、引领者】。"
+    ]
+  },
+  {
+    id: 33, chap: "第十三至十五章", chapGroup: "十三至十五",
+    q: "为什么说政治安全是国家安全的根本？",
+    mnemonic: "主权政权制度意识形态 · 国家安全的“心脏”",
+    points: [
+      "【最根本需求】：政治安全涉及【国家主权、政权、制度和意识形态】的稳固，是一切国家生存发展的【基础条件】。",
+      "【心脏比喻】：政治安全决定和影响【经济、军事、社会】等各领域安全；在国家安全体系中，政治安全是【心脏】，心脏停跳，再强壮的机体也会失去生机。"
+    ]
+  },
+  {
+    id: 34, chap: "第十三至十五章", chapGroup: "十三至十五",
+    q: "如何理解统筹发展和安全的重要意义？",
+    mnemonic: "治国重大原则 · 发展(动力/最大安全)安全(保障) · 两翼双轮互促互保",
+    points: [
+      "【重大原则】：是党和国家的基础性工作、治国理政的【重大原则】，能把握国家安全主动权，加快构建【新安全格局】。",
+      "【动力与保障】：发展解决【动力问题】（基础性、根本性，【发展就是最大的安全】）；安全解决【保障问题】（确保行稳致远的坚强柱石）。",
+      "【一体两翼、驱动双轮】：必须同步推进、一起谋划部署；既用发展成果筑牢安全实力，又以安全环境护航发展，做到【以发展促安全、以安全保发展】。"
+    ]
+  },
+  {
+    id: 35, chap: "第十三至十五章", chapGroup: "十三至十五",
+    q: "为什么说“一国两制”是中国特色社会主义的一个伟大创举？",
+    mnemonic: "制度创新 · 和平统一构想 · 国际新思路新方案",
+    points: [
+      "“一国两制”是中国特色社会主义【制度创新】的重要成果。",
+      "“一国两制”是中国共产党领导人民实现【祖国和平统一】的伟大构想。",
+      "“一国两制”为【国际社会解决类似问题】提供了【新思路、新方案】。"
+    ]
+  },
+  {
+    id: 36, chap: "第十六章", chapGroup: "第十六章",
+    q: "为什么说当今世界百年未有之大变局加速演进？",
+    mnemonic: "潮流vs风险 · 力量对比 · 科技产业 · 体系秩序 · 三变入动荡变革期",
+    points: [
+      "【两面大势】：一方面【多极化、全球化、信息化、多样化】深入发展，【和平发展合作共赢】潮流不可阻挡；另一方面不稳定性不确定性突出，【全球性问题加剧】，危机风险交织叠加。",
+      "【国际力量对比】深刻变化。",
+      "【新一轮科技革命和产业变革】深入发展。",
+      "【国际体系和国际秩序】深度调整。",
+      "【世界之变、时代之变、历史之变】正以前所未有的方式展开，世界进入【新的动荡变革期】。"
+    ]
+  },
+  {
+    id: 37, chap: "第十六章", chapGroup: "第十六章",
+    q: "构建人类命运共同体的丰富内涵和价值理念是什么？如何理解高质量共建“一带一路”是重要实践平台？",
+    mnemonic: "风雨同舟 + 五个世界 ｜ 一带一路：互联互通 + 公共产品康庄大道 + 制度开放共赢",
+    points: [
+      "__【内涵与理念】__",
+      "【命运相连】：每个民族每个国家的前途命运紧紧相连，应【风雨同舟、荣辱与共】，把地球建成和睦大家庭。",
+      "【五个世界】：携手建设【持久和平、普遍安全、共同繁荣、开放包容、清洁美丽】的世界。",
+      "__【“一带一路”实践平台】__",
+      "【核心内涵】：源于中国、更属于世界；促进【基础设施建设和互联互通】，加强【经济政策协调和发展战略对接】，实现共同繁荣。",
+      "【国际公共产品】：追求【发展】、崇尚【共赢】、传递【希望】，跨越不同地域、阶段与文明，是迈向人类命运共同体的【康庄大道】。",
+      "【互利共赢】：造福沿线各国人民，提升国内开放水平，推动【制度型开放】，构建广泛朋友圈，实现共建国家【互利共赢】。"
+    ]
+  }
+];
+  var CHAPTER_TABS = [
+  { key: "ALL", label: "全部" },
+  { key: "STAR", label: "★ 重点", isStar: true },
+  { key: "导论", label: "导论" },
+  { key: "一二章", label: "一·二章" },
+  { key: "三四章", label: "三·四章" },
+  { key: "五九十七", label: "五·九·十七" },
+  { key: "第六章", label: "第六章" },
+  { key: "第七章", label: "第七章" },
+  { key: "第八章", label: "第八章" },
+  { key: "十十一章", label: "十·十一章" },
+  { key: "第十二章", label: "十二章" },
+  { key: "十三至十五", label: "十三至十五" },
+  { key: "第十六章", label: "十六章" }
+];
+  var STORE_KEY = "xigai_memo_v1";
+
+  var state = {
+    mastered: [],
+    starred: [],
+    chapter: "ALL",
+    onlyUnmastered: false,
+    maskMode: false,
+    focusMode: false,
+    hideMnemonic: false,
+    focusIndex: 0,
+    search: "",
+    theme: "light",
+    font: "md"
+  };
+
+  function loadState() {
+    try {
+      var raw = window.localStorage ? window.localStorage.getItem(STORE_KEY) : null;
+      if (raw) {
+        var saved = JSON.parse(raw);
+        state.mastered = Array.isArray(saved.mastered) ? saved.mastered : [];
+        state.starred = Array.isArray(saved.starred) ? saved.starred : [];
+        state.theme = saved.theme === "dark" ? "dark" : "light";
+        state.font = saved.font === "lg" ? "lg" : "md";
+        state.maskMode = !!saved.maskMode;
+        state.focusMode = !!saved.focusMode;
+        state.hideMnemonic = !!saved.hideMnemonic;
+      } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        state.theme = "dark";
+      }
+    } catch (e) {}
+  }
+
+  function saveState() {
+    try {
+      if (!window.localStorage) return;
+      window.localStorage.setItem(STORE_KEY, JSON.stringify({
+        mastered: state.mastered,
+        starred: state.starred,
+        theme: state.theme,
+        font: state.font,
+        maskMode: state.maskMode,
+        focusMode: state.focusMode,
+        hideMnemonic: state.hideMnemonic
+      }));
+    } catch (e) {}
+  }
+
+  var toastTimer = null;
+  function showToast(msg) {
+    var el = document.getElementById("toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove("show"); }, 1500);
+  }
+
+  function formatPointHTML(text) {
+    return text.replace(/【([^】]+)】/g, '<span class="kw" tabindex="0">$1</span>');
+  }
+
+  function getFiltered() {
+    var q = state.search.trim().toLowerCase();
+    return QUESTIONS.filter(function (item) {
+      if (state.chapter === "STAR" && state.starred.indexOf(item.id) === -1) return false;
+      if (state.chapter !== "ALL" && state.chapter !== "STAR" && item.chapGroup !== state.chapter) return false;
+      if (state.onlyUnmastered && state.mastered.indexOf(item.id) !== -1) return false;
+      if (q) {
+        var hay = (item.chap + " " + item.q + " " + item.mnemonic + " " + item.points.join(" ")).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+  }
+
+  function buildPointsHTML(points) {
+    var idx = 0;
+    return points.map(function (p) {
+      if (p.slice(0, 2) === "__" && p.slice(-2) === "__") {
+        idx = 0;
+        return '<li class="point-subhead">' + p.slice(2, -2) + '</li>';
+      }
+      idx += 1;
+      return '<li class="point-item"><span class="point-num">' + idx + '.</span><span class="point-text">' + formatPointHTML(p) + '</span></li>';
+    }).join("");
+  }
+
+  function buildCardInnerHTML(item, isFocus) {
+    var isDone = state.mastered.indexOf(item.id) !== -1;
+    var isStar = state.starred.indexOf(item.id) !== -1;
+    var starSvg = isStar
+      ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>'
+      : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>';
+    var checkSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+    var leftText = state.maskMode ? "展开/遮回本题" : (isFocus ? "点下方“挖空默背”可自测" : "进入单卡背本题");
+
+    return '<div>' +
+      '<div class="q-head">' +
+        '<div>' +
+          '<div class="q-meta"><span class="q-chap-tag">' + item.chap + '</span><span>第 ' + item.id + ' 题</span></div>' +
+          '<h2 class="q-title">' + item.q + '</h2>' +
+        '</div>' +
+        '<div class="q-tools">' +
+          '<button type="button" class="mini-btn ' + (isStar ? "starred" : "") + '" data-action="star" data-id="' + item.id + '" aria-label="标为重点">' + starSvg + '</button>' +
+          '<button type="button" class="mini-btn ' + (isDone ? "done" : "") + '" data-action="done" data-id="' + item.id + '" aria-label="标记已背">' + checkSvg + '</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="mnemonic ' + (state.hideMnemonic ? "hidden-text" : "") + '" data-action="toggle-mnemonic">' +
+        '<span class="mnemonic-label">口诀</span><span class="mnemonic-val">' + item.mnemonic + '</span>' +
+      '</div>' +
+      '<ul class="points">' + buildPointsHTML(item.points) + '</ul>' +
+    '</div>' +
+    '<div class="card-foot">' +
+      '<button type="button" class="foot-btn" data-action="reveal-card"><span>' + leftText + '</span></button>' +
+      '<button type="button" class="foot-btn ' + (isDone ? "is-ok" : "") + '" data-action="done" data-id="' + item.id + '">' + (isDone ? "✓ 已背熟" : "标为已背") + '</button>' +
+    '</div>';
+  }
+
+  function renderChapters() {
+    var bar = document.getElementById("chaptersBar");
+    bar.innerHTML = CHAPTER_TABS.map(function (tab) {
+      var active = state.chapter === tab.key ? " active" : "";
+      var starCls = tab.isStar ? " star-filter" : "";
+      var count = tab.key === "STAR" ? " (" + state.starred.length + ")" : "";
+      return '<button type="button" class="chap-pill' + starCls + active + '" data-chap="' + tab.key + '">' + tab.label + count + '</button>';
+    }).join("");
+  }
+
+  function renderProgress() {
+    var total = QUESTIONS.length;
+    var done = state.mastered.length;
+    document.getElementById("progressText").innerHTML = "已背 <strong>" + done + "</strong>/" + total;
+    document.getElementById("progressFill").style.width = ((done / total) * 100) + "%";
+  }
+
+  function renderMain() {
+    var list = getFiltered();
+    var listEl = document.getElementById("listContainer");
+    var focusCard = document.getElementById("focusCard");
+    var focusCounter = document.getElementById("focusCounter");
+    var countHint = document.getElementById("countHint");
+
+    countHint.textContent = state.maskMode
+      ? ("当前 " + list.length + " 题 · 点黑色遮罩揭晓关键词")
+      : ("当前 " + list.length + " 题 · 朱红为踩分关键词");
+
+    if (list.length === 0) {
+      var msg = state.chapter === "STAR"
+        ? "还没有标星重点题，点题目右上角星标即可收藏。"
+        : (state.onlyUnmastered ? "当前筛选下已全部背熟！" : "没有找到包含该关键词的题目。");
+      var emptyHTML = '<div class="empty-state"><p>' + msg + '</p><button type="button" class="empty-btn" id="btnResetFilter">查看全部 37 题</button></div>';
+      listEl.innerHTML = emptyHTML;
+      focusCard.innerHTML = emptyHTML;
+      focusCounter.textContent = "0 / 0";
+      document.getElementById("btnPrev").disabled = true;
+      document.getElementById("btnNext").disabled = true;
+      return;
+    }
+
+    listEl.innerHTML = list.map(function (item, idx) {
+      var isDone = state.mastered.indexOf(item.id) !== -1;
+      return '<article class="q-card ' + (isDone ? "mastered" : "") + '" data-id="' + item.id + '" data-idx="' + idx + '">' + buildCardInnerHTML(item, false) + '</article>';
+    }).join("");
+
+    if (state.focusIndex >= list.length) state.focusIndex = list.length - 1;
+    if (state.focusIndex < 0) state.focusIndex = 0;
+    var current = list[state.focusIndex];
+    focusCard.setAttribute("data-id", current.id);
+    focusCard.innerHTML = buildCardInnerHTML(current, true);
+    focusCounter.textContent = (state.focusIndex + 1) + " / " + list.length;
+    document.getElementById("btnPrev").disabled = state.focusIndex === 0;
+    document.getElementById("btnNext").disabled = state.focusIndex === list.length - 1;
+  }
+
+  function syncBodyFlags() {
+    document.documentElement.setAttribute("data-theme", state.theme);
+    document.documentElement.setAttribute("data-font", state.font);
+    var metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute("content", state.theme === "dark" ? "#121210" : "#F6F4EF");
+    document.body.classList.toggle("mask-mode", state.maskMode);
+    document.body.classList.toggle("focus-mode", state.focusMode);
+
+    document.getElementById("btnViewMode").classList.toggle("active", state.focusMode);
+    document.getElementById("viewModeLabel").textContent = state.focusMode ? "清单看" : "单卡背";
+    document.getElementById("btnMaskMode").classList.toggle("mask-active", state.maskMode);
+    document.getElementById("maskModeLabel").textContent = state.maskMode ? "退出挖空" : "挖空默背";
+    document.getElementById("btnUnmastered").classList.toggle("active", state.onlyUnmastered);
+    document.getElementById("btnFont").classList.toggle("active", state.font === "lg");
+    document.getElementById("btnMnemonicToggle").textContent = state.hideMnemonic ? "显示口诀" : "隐藏口诀";
+
+    var themeIcon = document.getElementById("themeIcon");
+    themeIcon.innerHTML = state.theme === "dark"
+      ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>'
+      : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+  }
+
+  function toggleTheme(e) {
+    var next = state.theme === "dark" ? "light" : "dark";
+    function apply() {
+      state.theme = next;
+      syncBodyFlags();
+      saveState();
+    }
+    if (!document.startViewTransition) { apply(); return; }
+    try {
+      var rect = e.currentTarget.getBoundingClientRect();
+      var x = rect.left + rect.width / 2;
+      var y = rect.top + rect.height / 2;
+      var endR = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+      var transition = document.startViewTransition(apply);
+      transition.ready.then(function () {
+        document.documentElement.animate(
+          { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + endR + "px at " + x + "px " + y + "px)"] },
+          { duration: 380, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" }
+        );
+      }).catch(function () {});
+    } catch (err) {
+      apply();
+    }
+  }
+
+  function handleCardClick(e) {
+    var resetBtn = e.target.closest ? e.target.closest("#btnResetFilter") : null;
+    if (resetBtn) {
+      state.chapter = "ALL";
+      state.onlyUnmastered = false;
+      state.search = "";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("searchClear").classList.remove("show");
+      syncBodyFlags();
+      renderChapters();
+      renderMain();
+      return;
+    }
+
+    var kw = e.target.closest ? e.target.closest(".kw") : null;
+    if (kw && state.maskMode) {
+      kw.classList.toggle("revealed");
+      return;
+    }
+
+    var mn = e.target.closest ? e.target.closest('[data-action="toggle-mnemonic"]') : null;
+    if (mn && state.hideMnemonic) {
+      mn.classList.toggle("revealed");
+      return;
+    }
+
+    var btn = e.target.closest ? e.target.closest("[data-action]") : null;
+    if (!btn) return;
+    var action = btn.getAttribute("data-action");
+
+    if (action === "star") {
+      var sid = Number(btn.getAttribute("data-id"));
+      var si = state.starred.indexOf(sid);
+      if (si >= 0) { state.starred.splice(si, 1); showToast("已取消重点标星"); }
+      else { state.starred.push(sid); showToast("已加入重点收藏"); }
+      saveState(); renderChapters(); renderMain();
+      return;
+    }
+
+    if (action === "done") {
+      var did = Number(btn.getAttribute("data-id"));
+      var di = state.mastered.indexOf(did);
+      if (di >= 0) { state.mastered.splice(di, 1); showToast("已移回待背列表"); }
+      else { state.mastered.push(did); showToast("已标记为背熟"); }
+      saveState(); renderProgress(); renderMain();
+      return;
+    }
+
+    if (action === "reveal-card") {
+      var card = btn.closest(".q-card, .focus-card");
+      if (state.maskMode && card) {
+        var kws = Array.prototype.slice.call(card.querySelectorAll(".kw"));
+        var hasHidden = kws.some(function (k) { return !k.classList.contains("revealed"); });
+        kws.forEach(function (k) { k.classList.toggle("revealed", hasHidden); });
+      } else if (!state.focusMode && card && card.getAttribute("data-idx") !== null) {
+        state.focusMode = true;
+        state.focusIndex = Number(card.getAttribute("data-idx"));
+        syncBodyFlags(); saveState(); renderMain();
+        window.scrollTo(0, 0);
+      }
+    }
+  }
+
+  function stepFocus(delta) {
+    var list = getFiltered();
+    var next = state.focusIndex + delta;
+    if (next < 0 || next >= list.length) return;
+    var card = document.getElementById("focusCard");
+    card.classList.add(delta > 0 ? "slide-left" : "slide-right");
+    setTimeout(function () {
+      state.focusIndex = next;
+      renderMain();
+      card.classList.remove("slide-left", "slide-right");
+    }, 120);
+  }
+
+  function bindEvents() {
+    document.getElementById("chaptersBar").addEventListener("click", function (e) {
+      var pill = e.target.closest ? e.target.closest(".chap-pill") : null;
+      if (!pill) return;
+      state.chapter = pill.getAttribute("data-chap");
+      state.focusIndex = 0;
+      renderChapters(); renderMain();
+    });
+
+    document.getElementById("listContainer").addEventListener("click", handleCardClick);
+    document.getElementById("focusCard").addEventListener("click", handleCardClick);
+    document.getElementById("btnPrev").addEventListener("click", function () { stepFocus(-1); });
+    document.getElementById("btnNext").addEventListener("click", function () { stepFocus(1); });
+
+    var startX = 0, startY = 0;
+    var focusCard = document.getElementById("focusCard");
+    focusCard.addEventListener("touchstart", function (e) {
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+    }, { passive: true });
+    focusCard.addEventListener("touchend", function (e) {
+      var dx = e.changedTouches[0].clientX - startX;
+      var dy = e.changedTouches[0].clientY - startY;
+      if (Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        stepFocus(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+
+    document.getElementById("btnViewMode").addEventListener("click", function () {
+      state.focusMode = !state.focusMode;
+      syncBodyFlags(); saveState(); renderMain();
+      showToast(state.focusMode ? "单卡专注背诵（可左右滑）" : "已切换清单速览");
+    });
+
+    document.getElementById("btnMaskMode").addEventListener("click", function () {
+      state.maskMode = !state.maskMode;
+      syncBodyFlags(); saveState(); renderMain();
+      showToast(state.maskMode ? "挖空默背开启：点黑块揭晓" : "已显示全部关键词");
+    });
+
+    document.getElementById("btnUnmastered").addEventListener("click", function () {
+      state.onlyUnmastered = !state.onlyUnmastered;
+      state.focusIndex = 0;
+      syncBodyFlags(); renderMain();
+      showToast(state.onlyUnmastered ? "仅显示未背题目" : "显示全部题目");
+    });
+
+    document.getElementById("btnMnemonicToggle").addEventListener("click", function () {
+      state.hideMnemonic = !state.hideMnemonic;
+      syncBodyFlags(); saveState(); renderMain();
+    });
+
+    document.getElementById("btnFont").addEventListener("click", function () {
+      state.font = state.font === "lg" ? "md" : "lg";
+      syncBodyFlags(); saveState();
+      showToast(state.font === "lg" ? "已切为大字号" : "已切为标准字号");
+    });
+
+    document.getElementById("btnTheme").addEventListener("click", toggleTheme);
+
+    var searchWrap = document.getElementById("searchWrap");
+    var searchInput = document.getElementById("searchInput");
+    var searchClear = document.getElementById("searchClear");
+    var btnSearch = document.getElementById("btnSearch");
+
+    btnSearch.addEventListener("click", function () {
+      var open = searchWrap.classList.toggle("open");
+      btnSearch.classList.toggle("active", open);
+      if (open) setTimeout(function () { searchInput.focus(); }, 150);
+    });
+
+    searchInput.addEventListener("input", function () {
+      state.search = searchInput.value;
+      state.focusIndex = 0;
+      searchClear.classList.toggle("show", state.search.length > 0);
+      renderMain();
+    });
+
+    searchClear.addEventListener("click", function () {
+      searchInput.value = "";
+      state.search = "";
+      searchClear.classList.remove("show");
+      renderMain();
+      searchInput.focus();
+    });
+  }
+
+  loadState();
+  syncBodyFlags();
+  renderProgress();
+  renderChapters();
+  renderMain();
+  bindEvents();
+})();
+</script>
+</body>
+</html>
