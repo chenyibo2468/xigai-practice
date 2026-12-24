@@ -3,7 +3,8 @@
 window.Study = (() => {
   const V1_KEY = 'xigai.study.2026.v1';
   const V2_KEY = 'xigai.study.2026.v2';
-  const MASTER_TARGET = 3;
+  const MASTER_TARGET = 1;
+  const MAX_STREAK = 3;
   const bank = window.QUESTION_BANK;
   const ids = bank.questions.map(q => q.id);
   const idSet = new Set(ids);
@@ -73,7 +74,7 @@ window.Study = (() => {
       return false;
     }
     if (isV2) {
-      if (r.streak > MASTER_TARGET || !number(r.randomStreak) || r.randomStreak > MASTER_TARGET || r.randomStreak > r.right) return false;
+      if (r.streak > MAX_STREAK || !number(r.randomStreak) || r.randomStreak > MAX_STREAK || r.randomStreak > r.right) return false;
     }
     return true;
   }

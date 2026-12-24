@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE = 'xigai-study-v2.1';
+const CACHE = 'xigai-study-v2.2';
 const ASSETS = [
   './',
   './index.html',

@@ -279,13 +279,13 @@
     const target = mistakes() ? cfg().rule : mode === 'random' ? Study.MASTER_TARGET : 0;
     const count = mistakes()
       ? (choice && !missed && !r?.wrong && target ? target : (r?.streak || 0))
-      : (r?.randomStreak || 0);
-    const dots = target ? `<span class="streak" aria-label="连续答对 ${count} 次">${
+      : Math.min(target, r?.randomStreak || 0);
+    const dots = target > 1 ? `<span class="streak" aria-label="连续答对 ${count} 次">${
       Array.from({length: target}, (_, i) => `<i class="${i < count ? 'on' : ''}"></i>`).join('')
     }${count}/${target}</span>` : '';
     const feedback = notice || (missed && !session.read && !reviewing() && !hiddenScore() ?
-      '答错时随机连对已清零，错题连对已清零，已收入错题本' : '') || (choice && !session.read && !reviewing() && target ?
-      (mistakes() && !r?.wrong ? '已移出错题本' : count >= target && !mistakes() ? '本题已通关' : `当前连对 ${count}/${target}`) : '');
+      '答错已重置随机通关与错题连对，已收入错题本' : '') || (choice && !session.read && !reviewing() && target ?
+      (mistakes() && !r?.wrong ? '已移出错题本' : count >= target && !mistakes() ? '本题已移出本轮' : `当前连对 ${count}/${target}`) : '');
     const manual = !session.read && mistakes() && r?.wrong && cfg().rule === 0;
     main.innerHTML = `<article class="reader${move ? ' arrive' : ''}">
       ${extra ? `<div class="extras">${extra}</div>` : ''}

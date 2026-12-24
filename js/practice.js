@@ -160,10 +160,10 @@ window.Practice = (() => {
         return rule ? `错题连对已清零，需重新连续答对 ${rule} 遍` : '答错了，留在错题本';
       }
       if (isRandomMode && hadRandom) {
-        return '随机连对已清零，已收入错题本';
+        return MASTER_TARGET === 1 ? '已移回随机题池，并收入错题本' : '随机连对已清零，已收入错题本';
       }
       if (hadRandom && hadWrongStreak) {
-        return '随机与错题连对均已清零，留在错题本';
+        return MASTER_TARGET === 1 ? '随机通关已重置且错题连对已清零，留在错题本' : '随机与错题连对均已清零，留在错题本';
       }
       return '已收录到错题本';
     }
@@ -183,13 +183,15 @@ window.Practice = (() => {
       return `错题连对 ${r.streak}/${rule}，再对 ${rule - r.streak} 遍移出`;
     }
 
-    // Answering correctly in random training advances this slot's 3-streak mastery.
+    // Answering correctly in random training advances this slot's mastery target.
     if (isRandomMode) {
       const current = r.randomStreak || 0;
       if (current < MASTER_TARGET) {
         r.randomStreak = current + 1;
         if (r.randomStreak >= MASTER_TARGET) {
-          return `连续答对 ${MASTER_TARGET} 遍，本题已通关不再出现`;
+          return MASTER_TARGET === 1
+            ? '答对了，本题已移出本轮不再出现'
+            : `连续答对 ${MASTER_TARGET} 遍，本题已通关不再出现`;
         }
         return `本档连对 ${r.randomStreak}/${MASTER_TARGET}，再对 ${MASTER_TARGET - r.randomStreak} 遍通关`;
       }
